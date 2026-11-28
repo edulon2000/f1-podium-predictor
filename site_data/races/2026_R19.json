@@ -43,13 +43,13 @@
       "quali_position": 4,
       "quali_gap_pct": 0.233,
       "practice_best_gap_pct": 0.4,
-      "practice_longrun_gap_pct": 1.457,
-      "t1_p_win": 0.1892,
-      "t1_p_podium": 0.448,
+      "practice_longrun_gap_pct": 0.0,
+      "t1_p_win": 0.1771,
+      "t1_p_podium": 0.4659,
       "t1_rank": 2,
-      "t2_p_win": 0.0382,
-      "t2_p_podium": 0.1797,
-      "t2_rank": 5
+      "t2_p_win": 0.0837,
+      "t2_p_podium": 0.3592,
+      "t2_rank": 4
     },
     {
       "driver_id": "hamilton",
@@ -65,12 +65,12 @@
       "quali_position": 1,
       "quali_gap_pct": 0.0,
       "practice_best_gap_pct": 0.604,
-      "practice_longrun_gap_pct": 0.37,
-      "t1_p_win": 0.0431,
-      "t1_p_podium": 0.3059,
+      "practice_longrun_gap_pct": 0.967,
+      "t1_p_win": 0.0345,
+      "t1_p_podium": 0.2854,
       "t1_rank": 6,
-      "t2_p_win": 0.4257,
-      "t2_p_podium": 0.9067,
+      "t2_p_win": 0.4164,
+      "t2_p_podium": 0.8947,
       "t2_rank": 1
     },
     {
@@ -87,12 +87,12 @@
       "quali_position": 5,
       "quali_gap_pct": 0.252,
       "practice_best_gap_pct": 0.001,
-      "practice_longrun_gap_pct": 3.466,
-      "t1_p_win": 0.3042,
-      "t1_p_podium": 0.5457,
+      "practice_longrun_gap_pct": 1.188,
+      "t1_p_win": 0.3802,
+      "t1_p_podium": 0.5835,
       "t1_rank": 1,
-      "t2_p_win": 0.1282,
-      "t2_p_podium": 0.541,
+      "t2_p_win": 0.1442,
+      "t2_p_podium": 0.5767,
       "t2_rank": 3
     },
     {
@@ -109,13 +109,13 @@
       "quali_position": 3,
       "quali_gap_pct": 0.156,
       "practice_best_gap_pct": 0.0,
-      "practice_longrun_gap_pct": 0.376,
-      "t1_p_win": 0.1348,
-      "t1_p_podium": 0.4445,
+      "practice_longrun_gap_pct": 0.487,
+      "t1_p_win": 0.1099,
+      "t1_p_podium": 0.424,
       "t1_rank": 4,
-      "t2_p_win": 0.1079,
-      "t2_p_podium": 0.4697,
-      "t2_rank": 4
+      "t2_p_win": 0.0674,
+      "t2_p_podium": 0.3062,
+      "t2_rank": 5
     },
     {
       "driver_id": "norris",
@@ -131,12 +131,12 @@
       "quali_position": 6,
       "quali_gap_pct": 0.28,
       "practice_best_gap_pct": 0.0,
-      "practice_longrun_gap_pct": 0.096,
-      "t1_p_win": 0.111,
-      "t1_p_podium": 0.3365,
+      "practice_longrun_gap_pct": 0.034,
+      "t1_p_win": 0.0853,
+      "t1_p_podium": 0.3192,
       "t1_rank": 5,
-      "t2_p_win": 0.0148,
-      "t2_p_podium": 0.0692,
+      "t2_p_win": 0.0126,
+      "t2_p_podium": 0.0552,
       "t2_rank": 6
     },
     {
@@ -153,12 +153,12 @@
       "quali_position": 2,
       "quali_gap_pct": 0.012,
       "practice_best_gap_pct": 0.136,
-      "practice_longrun_gap_pct": 1.485,
-      "t1_p_win": 0.143,
-      "t1_p_podium": 0.4404,
+      "practice_longrun_gap_pct": 1.47,
+      "t1_p_win": 0.1411,
+      "t1_p_podium": 0.4264,
       "t1_rank": 3,
-      "t2_p_win": 0.2817,
-      "t2_p_podium": 0.8155,
+      "t2_p_win": 0.2722,
+      "t2_p_podium": 0.7905,
       "t2_rank": 2
     },
     {
@@ -172,16 +172,16 @@
       "finish": 7,
       "status": "Finished",
       "points": 6.0,
-      "quali_position": 8,
-      "quali_gap_pct": 0.673,
+      "quali_position": 22,
+      "quali_gap_pct": null,
       "practice_best_gap_pct": 0.661,
-      "practice_longrun_gap_pct": 0.547,
-      "t1_p_win": 0.0056,
-      "t1_p_podium": 0.035,
+      "practice_longrun_gap_pct": 2.427,
+      "t1_p_win": 0.0045,
+      "t1_p_podium": 0.0271,
       "t1_rank": 9,
-      "t2_p_win": 0.0002,
-      "t2_p_podium": 0.0005,
-      "t2_rank": 9
+      "t2_p_win": 0.0001,
+      "t2_p_podium": 0.0,
+      "t2_rank": 12
     },
     {
       "driver_id": "bortoleto",
@@ -194,15 +194,15 @@
       "finish": 8,
       "status": "Finished",
       "points": 4.0,
-      "quali_position": 14,
+      "quali_position": 13,
       "quali_gap_pct": 1.524,
       "practice_best_gap_pct": 3.016,
-      "practice_longrun_gap_pct": 3.142,
-      "t1_p_win": 0.0006,
-      "t1_p_podium": 0.0049,
-      "t1_rank": 16,
-      "t2_p_win": 0.0001,
-      "t2_p_podium": 0.0002,
+      "practice_longrun_gap_pct": null,
+      "t1_p_win": 0.0007,
+      "t1_p_podium": 0.0055,
+      "t1_rank": 15,
+      "t2_p_win": 0.0,
+      "t2_p_podium": 0.0,
       "t2_rank": 15
     },
     {
@@ -219,12 +219,12 @@
       "quali_position": 7,
       "quali_gap_pct": 0.504,
       "practice_best_gap_pct": 0.527,
-      "practice_longrun_gap_pct": 1.724,
-      "t1_p_win": 0.027,
-      "t1_p_podium": 0.1606,
+      "practice_longrun_gap_pct": 0.025,
+      "t1_p_win": 0.024,
+      "t1_p_podium": 0.1726,
       "t1_rank": 8,
       "t2_p_win": 0.0019,
-      "t2_p_podium": 0.0092,
+      "t2_p_podium": 0.0085,
       "t2_rank": 7
     },
     {
@@ -238,16 +238,16 @@
       "finish": 10,
       "status": "Finished",
       "points": 1.0,
-      "quali_position": 19,
+      "quali_position": 18,
       "quali_gap_pct": 3.194,
       "practice_best_gap_pct": 2.373,
-      "practice_longrun_gap_pct": 2.065,
-      "t1_p_win": 0.0008,
-      "t1_p_podium": 0.0013,
+      "practice_longrun_gap_pct": 1.64,
+      "t1_p_win": 0.0007,
+      "t1_p_podium": 0.0012,
       "t1_rank": 14,
       "t2_p_win": 0.0001,
       "t2_p_podium": 0.0012,
-      "t2_rank": 14
+      "t2_rank": 13
     },
     {
       "driver_id": "albon",
@@ -260,12 +260,12 @@
       "finish": 11,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 17,
+      "quali_position": 16,
       "quali_gap_pct": 2.766,
       "practice_best_gap_pct": 2.192,
-      "practice_longrun_gap_pct": 2.071,
+      "practice_longrun_gap_pct": 1.752,
       "t1_p_win": 0.0002,
-      "t1_p_podium": 0.0012,
+      "t1_p_podium": 0.0011,
       "t1_rank": 18,
       "t2_p_win": 0.0,
       "t2_p_podium": 0.0,
@@ -282,16 +282,16 @@
       "finish": 12,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 16,
+      "quali_position": 15,
       "quali_gap_pct": 2.623,
       "practice_best_gap_pct": 1.826,
-      "practice_longrun_gap_pct": 2.16,
+      "practice_longrun_gap_pct": 1.379,
       "t1_p_win": 0.0004,
       "t1_p_podium": 0.0022,
       "t1_rank": 17,
       "t2_p_win": 0.0,
       "t2_p_podium": 0.0007,
-      "t2_rank": 16
+      "t2_rank": 17
     },
     {
       "driver_id": "piastri",
@@ -304,15 +304,15 @@
       "finish": 13,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 13,
+      "quali_position": 12,
       "quali_gap_pct": 1.479,
       "practice_best_gap_pct": 0.251,
-      "practice_longrun_gap_pct": 1.683,
-      "t1_p_win": 0.0332,
-      "t1_p_podium": 0.2126,
+      "practice_longrun_gap_pct": 0.631,
+      "t1_p_win": 0.034,
+      "t1_p_podium": 0.2243,
       "t1_rank": 7,
-      "t2_p_win": 0.0004,
-      "t2_p_podium": 0.0032,
+      "t2_p_win": 0.0008,
+      "t2_p_podium": 0.0045,
       "t2_rank": 8
     },
     {
@@ -326,16 +326,16 @@
       "finish": 14,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 11,
+      "quali_position": 10,
       "quali_gap_pct": 1.035,
       "practice_best_gap_pct": 1.237,
-      "practice_longrun_gap_pct": 1.284,
+      "practice_longrun_gap_pct": 1.918,
       "t1_p_win": 0.0006,
-      "t1_p_podium": 0.0066,
-      "t1_rank": 15,
+      "t1_p_podium": 0.006,
+      "t1_rank": 16,
       "t2_p_win": 0.0001,
       "t2_p_podium": 0.0,
-      "t2_rank": 12
+      "t2_rank": 11
     },
     {
       "driver_id": "colapinto",
@@ -348,16 +348,16 @@
       "finish": 15,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 12,
+      "quali_position": 11,
       "quali_gap_pct": 1.472,
       "practice_best_gap_pct": 1.356,
-      "practice_longrun_gap_pct": 1.846,
+      "practice_longrun_gap_pct": 1.542,
       "t1_p_win": 0.001,
-      "t1_p_podium": 0.008,
-      "t1_rank": 13,
+      "t1_p_podium": 0.0077,
+      "t1_rank": 12,
       "t2_p_win": 0.0001,
       "t2_p_podium": 0.0002,
-      "t2_rank": 13
+      "t2_rank": 14
     },
     {
       "driver_id": "perez",
@@ -370,16 +370,16 @@
       "finish": 16,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 21,
+      "quali_position": 20,
       "quali_gap_pct": 3.386,
       "practice_best_gap_pct": 2.029,
-      "practice_longrun_gap_pct": 2.013,
+      "practice_longrun_gap_pct": 3.086,
       "t1_p_win": 0.0001,
       "t1_p_podium": 0.0003,
       "t1_rank": 21,
       "t2_p_win": 0.0,
       "t2_p_podium": 0.0,
-      "t2_rank": 22
+      "t2_rank": 20
     },
     {
       "driver_id": "gasly",
@@ -392,16 +392,16 @@
       "finish": 17,
       "status": "Finished",
       "points": 0.0,
-      "quali_position": 10,
+      "quali_position": 9,
       "quali_gap_pct": 0.835,
       "practice_best_gap_pct": 0.745,
-      "practice_longrun_gap_pct": 3.316,
-      "t1_p_win": 0.0013,
-      "t1_p_podium": 0.0147,
+      "practice_longrun_gap_pct": 1.936,
+      "t1_p_win": 0.0018,
+      "t1_p_podium": 0.017,
       "t1_rank": 11,
       "t2_p_win": 0.0002,
       "t2_p_podium": 0.0002,
-      "t2_rank": 11
+      "t2_rank": 9
     },
     {
       "driver_id": "arvid_lindblad",
@@ -414,15 +414,15 @@
       "finish": 18,
       "status": "Retired",
       "points": 0.0,
-      "quali_position": 9,
+      "quali_position": 8,
       "quali_gap_pct": 0.788,
       "practice_best_gap_pct": 0.692,
-      "practice_longrun_gap_pct": 2.31,
-      "t1_p_win": 0.0024,
-      "t1_p_podium": 0.0229,
+      "practice_longrun_gap_pct": 2.659,
+      "t1_p_win": 0.0028,
+      "t1_p_podium": 0.0223,
       "t1_rank": 10,
       "t2_p_win": 0.0002,
-      "t2_p_podium": 0.0012,
+      "t2_p_podium": 0.0007,
       "t2_rank": 10
     },
     {
@@ -436,16 +436,16 @@
       "finish": 19,
       "status": "Retired",
       "points": 0.0,
-      "quali_position": 15,
+      "quali_position": 14,
       "quali_gap_pct": 2.051,
       "practice_best_gap_pct": 1.313,
-      "practice_longrun_gap_pct": 1.218,
-      "t1_p_win": 0.0012,
-      "t1_p_podium": 0.0071,
-      "t1_rank": 12,
+      "practice_longrun_gap_pct": 0.428,
+      "t1_p_win": 0.0009,
+      "t1_p_podium": 0.0068,
+      "t1_rank": 13,
       "t2_p_win": 0.0,
-      "t2_p_podium": 0.0002,
-      "t2_rank": 17
+      "t2_p_podium": 0.0005,
+      "t2_rank": 16
     },
     {
       "driver_id": "bottas",
@@ -458,11 +458,11 @@
       "finish": 20,
       "status": "Retired",
       "points": 0.0,
-      "quali_position": 22,
+      "quali_position": 21,
       "quali_gap_pct": 4.363,
       "practice_best_gap_pct": 3.004,
-      "practice_longrun_gap_pct": 3.131,
-      "t1_p_win": 0.0,
+      "practice_longrun_gap_pct": 5.117,
+      "t1_p_win": 0.0001,
       "t1_p_podium": 0.0002,
       "t1_rank": 22,
       "t2_p_win": 0.0,
@@ -480,16 +480,16 @@
       "finish": 21,
       "status": "Retired",
       "points": 0.0,
-      "quali_position": 20,
+      "quali_position": 19,
       "quali_gap_pct": 3.343,
       "practice_best_gap_pct": 2.289,
-      "practice_longrun_gap_pct": 2.349,
+      "practice_longrun_gap_pct": null,
       "t1_p_win": 0.0001,
-      "t1_p_podium": 0.0004,
+      "t1_p_podium": 0.0005,
       "t1_rank": 20,
       "t2_p_win": 0.0,
       "t2_p_podium": 0.0,
-      "t2_rank": 20
+      "t2_rank": 19
     },
     {
       "driver_id": "alonso",
@@ -502,16 +502,16 @@
       "finish": 22,
       "status": "Retired",
       "points": 0.0,
-      "quali_position": 18,
+      "quali_position": 17,
       "quali_gap_pct": 3.129,
       "practice_best_gap_pct": 0.988,
-      "practice_longrun_gap_pct": 1.434,
+      "practice_longrun_gap_pct": 1.307,
       "t1_p_win": 0.0002,
       "t1_p_podium": 0.0008,
       "t1_rank": 19,
       "t2_p_win": 0.0,
-      "t2_p_podium": 0.0002,
-      "t2_rank": 19
+      "t2_p_podium": 0.0,
+      "t2_rank": 22
     }
   ],
   "stages": {
@@ -529,22 +529,22 @@
         {
           "feature": "drv_points_ewm5",
           "label": "Points scored recently",
-          "effect": 0.533
+          "effect": 0.536
         },
         {
           "feature": "cs_pts_share",
           "label": "Team points compared with the leading team",
-          "effect": 0.474
+          "effect": 0.471
         },
         {
           "feature": "ds_pts_share",
           "label": "Points compared with the championship leader",
-          "effect": 0.432
+          "effect": 0.426
         },
         {
           "feature": "drv_age",
           "label": "Age",
-          "effect": 0.409
+          "effect": 0.405
         },
         {
           "feature": "drv_finish_ewm3",
@@ -556,27 +556,27 @@
         {
           "feature": "elo_drv_rel",
           "label": "Driver rating (built from all past results)",
-          "effect": 0.536
+          "effect": 0.532
         },
         {
           "feature": "elo_qual_rel",
           "label": "One-lap speed rating",
-          "effect": 0.471
+          "effect": 0.48
         },
         {
           "feature": "drv_points_ewm5",
           "label": "Points scored recently",
-          "effect": 0.459
-        },
-        {
-          "feature": "drv_finish_ewm3",
-          "label": "Recent finishing positions (last few races)",
-          "effect": 0.281
+          "effect": 0.462
         },
         {
           "feature": "drv_quali_gap_ewm5",
           "label": "Recent qualifying pace",
-          "effect": 0.278
+          "effect": 0.283
+        },
+        {
+          "feature": "drv_finish_ewm3",
+          "label": "Recent finishing positions (last few races)",
+          "effect": 0.282
         }
       ]
     },
@@ -594,56 +594,56 @@
       "favourite": "hamilton",
       "favourite_reasons": [
         {
-          "feature": "grid_norm",
-          "label": "Starting position",
-          "effect": 1.135
-        },
-        {
           "feature": "quali_rank_norm",
           "label": "Qualifying position",
-          "effect": 1.123
+          "effect": 1.289
+        },
+        {
+          "feature": "grid_norm",
+          "label": "Starting position",
+          "effect": 1.171
         },
         {
           "feature": "quali_gap_pct",
           "label": "Gap to pole in qualifying",
-          "effect": 0.485
+          "effect": 0.452
         },
         {
           "feature": "drv_finish_ewm3",
           "label": "Recent finishing positions (last few races)",
-          "effect": 0.211
+          "effect": 0.204
         },
         {
-          "feature": "drv_points_ewm5",
-          "label": "Points scored recently",
-          "effect": 0.165
+          "feature": "cs_pts_share",
+          "label": "Team points compared with the leading team",
+          "effect": 0.18
         }
       ],
       "winner_reasons": [
         {
           "feature": "quali_rank_norm",
           "label": "Qualifying position",
-          "effect": 0.886
-        },
-        {
-          "feature": "drv_points_ewm5",
-          "label": "Points scored recently",
-          "effect": 0.335
+          "effect": 0.938
         },
         {
           "feature": "drv_finish_ewm3",
           "label": "Recent finishing positions (last few races)",
-          "effect": 0.225
+          "effect": 0.297
+        },
+        {
+          "feature": "drv_points_ewm5",
+          "label": "Points scored recently",
+          "effect": 0.296
+        },
+        {
+          "feature": "drv_quali_gap_ewm5",
+          "label": "Recent qualifying pace",
+          "effect": 0.258
         },
         {
           "feature": "drv_grid_ewm5",
           "label": "Recent starting positions",
-          "effect": 0.197
-        },
-        {
-          "feature": "elo_qual_rel",
-          "label": "One-lap speed rating",
-          "effect": 0.188
+          "effect": 0.206
         }
       ]
     }

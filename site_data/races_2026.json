@@ -511,9 +511,17 @@
     "quali_utc": "2026-11-21T04:00:00+00:00",
     "fp1_utc": "2026-11-20T00:30:00+00:00",
     "is_sprint_weekend": false,
-    "status": "upcoming",
-    "winner": null,
-    "pole_driver_id": null,
+    "status": "done",
+    "winner": {
+      "driver_id": "max_verstappen",
+      "name": "Max Verstappen",
+      "family_name": "Verstappen",
+      "code": "VER",
+      "number": 3,
+      "team": "Red Bull",
+      "grid": 1
+    },
+    "pole_driver_id": "max_verstappen",
     "prediction_stages": []
   },
   {
@@ -531,7 +539,9 @@
     "status": "upcoming",
     "winner": null,
     "pole_driver_id": null,
-    "prediction_stages": []
+    "prediction_stages": [
+      "t1"
+    ]
   },
   {
     "season": 2026,

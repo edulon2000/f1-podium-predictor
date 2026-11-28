@@ -1,7 +1,9 @@
 {
-  "generated_at": "2026-11-09T01:11:18.375466+00:00",
+  "generated_at": "2026-11-28T12:35:29.462165+00:00",
   "season": 2026,
-  "latest_round": 20,
-  "latest_race": "Brazilian Grand Prix",
-  "prediction_files": []
+  "latest_round": 21,
+  "latest_race": "Las Vegas Grand Prix",
+  "prediction_files": [
+    "2026_R22_t1.json"
+  ]
 }

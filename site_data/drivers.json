@@ -318,8 +318,8 @@
     "driver_id": "rafael_camara",
     "name": "Rafael Camara",
     "family_name": "Camara",
-    "code": null,
-    "number": null
+    "code": "CAM",
+    "number": 51
   },
   "raikkonen": {
     "driver_id": "raikkonen",
