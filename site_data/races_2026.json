@@ -540,7 +540,8 @@
     "winner": null,
     "pole_driver_id": null,
     "prediction_stages": [
-      "t1"
+      "t1",
+      "t2"
     ]
   },
   {
