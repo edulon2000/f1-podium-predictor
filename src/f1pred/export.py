@@ -152,8 +152,13 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
         out = {}
         for path in sorted(pred_dir.glob(f"{season}_R{rnd:02d}_t*.json")):
             pj = json.loads(path.read_text(encoding="utf-8"))
+            # The prediction files only carry ids: add what the race page shows per driver.
+            preds = [{**p, **{k: drivers.get(p["driver_id"], {}).get(k)
+                              for k in ("name", "family_name", "code")},
+                      "team": teams.get(p["constructor_id"], p["constructor_id"])}
+                     for p in pj["predictions"]]
             out[pj["stage"]] = {"generated_at": pj["generated_at"], "model": pj["model"],
-                                "predictions": pj["predictions"]}
+                                "predictions": preds}
         return out
 
     def header(rnd: int) -> dict:
