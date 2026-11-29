@@ -1,6 +1,6 @@
 {
   "kind": "rank",
-  "feature_set": "plus",
+  "feature_set": "cond",
   "params": {
     "n_estimators": 200,
     "num_leaves": 7,
