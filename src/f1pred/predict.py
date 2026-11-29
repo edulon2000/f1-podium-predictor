@@ -29,7 +29,7 @@ from f1pred.features import (
     T2_FEATURES_PLUS,
     build_features,
 )
-from f1pred.model import ModelSpec
+from f1pred.model import Ensemble, ModelSpec
 
 log = logging.getLogger("f1pred.predict")
 STAGE_FEATURES = {
@@ -40,12 +40,19 @@ STAGE_FEATURES = {
 DEFAULT_SPEC = {"kind": "logreg", "params": {"C": 0.1}, "same_era_weight": 3.0}
 
 
-def load_spec(stage: str, config_dir: Path) -> ModelSpec:
+def load_spec(stage: str, config_dir: Path) -> ModelSpec | Ensemble:
     path = config_dir / f"model_{stage}.json"
     cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else DEFAULT_SPEC
     if not path.exists():
         log.warning("%s not found — using default spec %s (run scripts/run_evaluation.py)",
                     path, DEFAULT_SPEC)
+    return spec_from_config(stage, cfg)
+
+
+def spec_from_config(stage: str, cfg: dict) -> ModelSpec | Ensemble:
+    """A config is one model, or {"ensemble": [model, model, ...]} averaged with equal weights."""
+    if "ensemble" in cfg:
+        return Ensemble([spec_from_config(stage, m) for m in cfg["ensemble"]])
     fset = cfg.get("feature_set", "base")
     blend = cfg.get("blend") or {}
     return ModelSpec(cfg["kind"], STAGE_FEATURES[(stage, fset)], cfg["same_era_weight"],
@@ -53,7 +60,17 @@ def load_spec(stage: str, config_dir: Path) -> ModelSpec:
                      blend_weight=float(blend.get("weight", 0.0)))
 
 
-def predict_race(t: dict, season: int, rnd: int, stage: str, spec: ModelSpec,
+def model_meta(spec: ModelSpec | Ensemble) -> dict:
+    """What is stored next to a prediction to say which model made it."""
+    if isinstance(spec, Ensemble):
+        return {"kind": "ensemble", "members": [model_meta(m) for m in spec.members]}
+    return {"kind": spec.kind, "feature_set": spec.feature_set, "params": spec.params,
+            "same_era_weight": spec.same_era_weight,
+            **({"blend": {"col": spec.blend_col, "weight": spec.blend_weight}}
+               if spec.blend_weight else {})}
+
+
+def predict_race(t: dict, season: int, rnd: int, stage: str, spec: ModelSpec | Ensemble,
                  entries: pd.DataFrame | None = None) -> tuple[pd.DataFrame, dict]:
     frame = build_features(t, target=(season, rnd), entries=entries)
     test = frame[(frame.season == season) & (frame["round"] == rnd)].copy()
@@ -92,10 +109,7 @@ def predict_race(t: dict, season: int, rnd: int, stage: str, spec: ModelSpec,
         "season": season, "round": rnd, "race_name": race["race_name"],
         "race_start_utc": str(race["race_start_utc"]), "stage": stage,
         "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
-        "model": {"kind": spec.kind, "params": spec.params,
-                  "same_era_weight": spec.same_era_weight,
-                  **({"blend": {"col": spec.blend_col, "weight": spec.blend_weight}}
-                     if spec.blend_weight else {})},
+        "model": model_meta(spec),
         "train_races": int(train["race_idx"].nunique()),
         "train_until": f"{int(train.season.iloc[-1])} R{int(train['round'].iloc[-1])}",
         "warnings": warnings,

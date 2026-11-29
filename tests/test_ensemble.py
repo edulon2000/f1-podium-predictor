@@ -53,3 +53,21 @@ def test_features_are_the_union_and_the_first_member_explains():
     ens = Ensemble([A, B])
     assert ens.features == ["x", "z"]
     assert ens.explainer is A and ens.kind == "ensemble"
+
+
+def test_config_with_an_ensemble_list_loads_every_member():
+    from f1pred.predict import model_meta, spec_from_config
+    cfg = {"ensemble": [
+        {"kind": "logreg", "feature_set": "base", "params": {"C": 0.03}, "same_era_weight": 1.0,
+         "blend": {"col": "grid_f", "weight": 0.1}},
+        {"kind": "rank", "feature_set": "cond", "params": {"n_estimators": 200},
+         "same_era_weight": 1.0},
+    ]}
+    spec = spec_from_config("t2", cfg)
+    assert isinstance(spec, Ensemble) and [m.kind for m in spec.members] == ["logreg", "rank"]
+    assert spec.members[0].blend_weight == 0.1 and spec.members[1].feature_set == "cond"
+    meta = model_meta(spec)
+    assert meta["kind"] == "ensemble" and meta["members"][0]["blend"]["col"] == "grid_f"
+    single = spec_from_config("t1", {"kind": "logreg", "params": {"C": 0.03},
+                                     "same_era_weight": 1.0})
+    assert isinstance(single, ModelSpec) and single.feature_set == "base"

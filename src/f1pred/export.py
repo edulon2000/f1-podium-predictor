@@ -24,7 +24,8 @@ from f1pred.data import load_tables
 from f1pred.evaluate import normalize
 from f1pred.explain import contributions, top_reasons
 from f1pred.features import build_features
-from f1pred.predict import load_spec, score
+from f1pred.model import Ensemble
+from f1pred.predict import load_spec, model_meta, score
 
 log = logging.getLogger("f1pred.export")
 
@@ -218,7 +219,10 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
                                   "grid_f"]], pred], axis=1)
             pp["p_win"] = normalize(pp, "p_win", 1.0)
             pp["p_podium"] = normalize(pp, "p_podium", 3.0)
-            contrib = contributions(spec, fitted, test)
+            if isinstance(spec, Ensemble):  # reasons come from the first member
+                contrib = contributions(spec.explainer, fitted[0], test)
+            else:
+                contrib = contributions(spec, fitted, test)
             fav = int(pp["p_win"].idxmax())
             win_idx = pp.index[pp["win"] == 1]
             wi = int(win_idx[0]) if len(win_idx) else None
@@ -228,8 +232,7 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
                 row[f"{stage}_p_podium"] = _num(pp.loc[i, "p_podium"])
                 row[f"{stage}_rank"] = int(order[i])
             stages[stage] = {
-                "model": {"kind": spec.kind, "params": spec.params,
-                          "same_era_weight": spec.same_era_weight},
+                "model": model_meta(spec),
                 "train_races": int(train["race_idx"].nunique()),
                 "favourite": pp.loc[fav, "driver_id"],
                 "favourite_reasons": top_reasons(contrib.loc[fav]),
