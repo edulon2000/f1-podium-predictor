@@ -4,9 +4,9 @@
       "season": 2026,
       "round": 1,
       "predicted": "max_verstappen",
-      "p_predicted": 0.3379,
+      "p_predicted": 0.3519,
       "actual": "russell",
-      "p_actual": 0.0871,
+      "p_actual": 0.1097,
       "predicted_podium": [
         "norris",
         "piastri",
@@ -27,19 +27,19 @@
     {
       "season": 2026,
       "round": 2,
-      "predicted": "max_verstappen",
-      "p_predicted": 0.3015,
+      "predicted": "russell",
+      "p_predicted": 0.3865,
       "actual": "antonelli",
-      "p_actual": 0.0229,
+      "p_actual": 0.0709,
       "predicted_podium": [
         "russell",
-        "leclerc",
-        "norris"
+        "norris",
+        "antonelli"
       ],
       "top3": [
-        "max_verstappen",
-        "leclerc",
-        "russell"
+        "russell",
+        "norris",
+        "max_verstappen"
       ],
       "actual_podium": [
         "antonelli",
@@ -52,18 +52,18 @@
       "season": 2026,
       "round": 3,
       "predicted": "russell",
-      "p_predicted": 0.3951,
+      "p_predicted": 0.3821,
       "actual": "antonelli",
-      "p_actual": 0.1817,
+      "p_actual": 0.1702,
       "predicted_podium": [
         "russell",
         "antonelli",
-        "norris"
+        "leclerc"
       ],
       "top3": [
         "russell",
         "antonelli",
-        "norris"
+        "max_verstappen"
       ],
       "actual_podium": [
         "antonelli",
@@ -76,12 +76,12 @@
       "season": 2026,
       "round": 4,
       "predicted": "piastri",
-      "p_predicted": 0.9473,
+      "p_predicted": 0.5633,
       "actual": "antonelli",
-      "p_actual": 0.0119,
+      "p_actual": 0.0967,
       "predicted_podium": [
-        "piastri",
         "russell",
+        "piastri",
         "antonelli"
       ],
       "top3": [
@@ -100,9 +100,9 @@
       "season": 2026,
       "round": 5,
       "predicted": "antonelli",
-      "p_predicted": 0.31,
+      "p_predicted": 0.3427,
       "actual": "antonelli",
-      "p_actual": 0.31,
+      "p_actual": 0.3427,
       "predicted_podium": [
         "russell",
         "antonelli",
@@ -124,9 +124,9 @@
       "season": 2026,
       "round": 6,
       "predicted": "antonelli",
-      "p_predicted": 0.4254,
+      "p_predicted": 0.452,
       "actual": "antonelli",
-      "p_actual": 0.4254,
+      "p_actual": 0.452,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -148,9 +148,9 @@
       "season": 2026,
       "round": 7,
       "predicted": "antonelli",
-      "p_predicted": 0.4752,
+      "p_predicted": 0.4788,
       "actual": "hamilton",
-      "p_actual": 0.0236,
+      "p_actual": 0.023,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -172,13 +172,13 @@
       "season": 2026,
       "round": 8,
       "predicted": "antonelli",
-      "p_predicted": 0.457,
+      "p_predicted": 0.4428,
       "actual": "russell",
-      "p_actual": 0.1958,
+      "p_actual": 0.1962,
       "predicted_podium": [
         "antonelli",
         "russell",
-        "piastri"
+        "norris"
       ],
       "top3": [
         "antonelli",
@@ -196,13 +196,13 @@
       "season": 2026,
       "round": 9,
       "predicted": "antonelli",
-      "p_predicted": 0.2975,
+      "p_predicted": 0.3708,
       "actual": "leclerc",
-      "p_actual": 0.0447,
+      "p_actual": 0.0542,
       "predicted_podium": [
         "antonelli",
         "russell",
-        "piastri"
+        "hamilton"
       ],
       "top3": [
         "antonelli",
@@ -220,12 +220,12 @@
       "season": 2026,
       "round": 10,
       "predicted": "antonelli",
-      "p_predicted": 0.3059,
+      "p_predicted": 0.3204,
       "actual": "antonelli",
-      "p_actual": 0.3059,
+      "p_actual": 0.3204,
       "predicted_podium": [
-        "russell",
         "antonelli",
+        "russell",
         "leclerc"
       ],
       "top3": [
@@ -244,9 +244,9 @@
       "season": 2026,
       "round": 11,
       "predicted": "antonelli",
-      "p_predicted": 0.3687,
+      "p_predicted": 0.3859,
       "actual": "norris",
-      "p_actual": 0.0772,
+      "p_actual": 0.0786,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -268,9 +268,9 @@
       "season": 2026,
       "round": 12,
       "predicted": "antonelli",
-      "p_predicted": 0.3974,
+      "p_predicted": 0.3913,
       "actual": "norris",
-      "p_actual": 0.1123,
+      "p_actual": 0.1129,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -292,9 +292,9 @@
       "season": 2026,
       "round": 13,
       "predicted": "antonelli",
-      "p_predicted": 0.3394,
+      "p_predicted": 0.3488,
       "actual": "antonelli",
-      "p_actual": 0.3394,
+      "p_actual": 0.3488,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -316,9 +316,9 @@
       "season": 2026,
       "round": 14,
       "predicted": "antonelli",
-      "p_predicted": 0.3685,
+      "p_predicted": 0.3751,
       "actual": "antonelli",
-      "p_actual": 0.3685,
+      "p_actual": 0.3751,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -340,9 +340,9 @@
       "season": 2026,
       "round": 15,
       "predicted": "antonelli",
-      "p_predicted": 0.4055,
+      "p_predicted": 0.4149,
       "actual": "russell",
-      "p_actual": 0.2117,
+      "p_actual": 0.2071,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -364,13 +364,13 @@
       "season": 2026,
       "round": 16,
       "predicted": "antonelli",
-      "p_predicted": 0.3171,
+      "p_predicted": 0.3395,
       "actual": "max_verstappen",
-      "p_actual": 0.092,
+      "p_actual": 0.1061,
       "predicted_podium": [
         "russell",
         "antonelli",
-        "norris"
+        "max_verstappen"
       ],
       "top3": [
         "antonelli",
@@ -388,9 +388,9 @@
       "season": 2026,
       "round": 17,
       "predicted": "antonelli",
-      "p_predicted": 0.3754,
+      "p_predicted": 0.3449,
       "actual": "max_verstappen",
-      "p_actual": 0.17,
+      "p_actual": 0.1521,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
@@ -412,13 +412,13 @@
       "season": 2026,
       "round": 18,
       "predicted": "antonelli",
-      "p_predicted": 0.3152,
+      "p_predicted": 0.3304,
       "actual": "antonelli",
-      "p_actual": 0.3152,
+      "p_actual": 0.3304,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
-        "russell"
+        "leclerc"
       ],
       "top3": [
         "antonelli",
@@ -436,9 +436,9 @@
       "season": 2026,
       "round": 19,
       "predicted": "antonelli",
-      "p_predicted": 0.3766,
+      "p_predicted": 0.3812,
       "actual": "max_verstappen",
-      "p_actual": 0.1774,
+      "p_actual": 0.1785,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
@@ -460,9 +460,9 @@
       "season": 2026,
       "round": 20,
       "predicted": "antonelli",
-      "p_predicted": 0.3513,
+      "p_predicted": 0.3583,
       "actual": "norris",
-      "p_actual": 0.0704,
+      "p_actual": 0.0751,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
@@ -484,9 +484,9 @@
       "season": 2026,
       "round": 21,
       "predicted": "antonelli",
-      "p_predicted": 0.3285,
+      "p_predicted": 0.3363,
       "actual": "max_verstappen",
-      "p_actual": 0.2093,
+      "p_actual": 0.1899,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -510,18 +510,18 @@
       "season": 2026,
       "round": 1,
       "predicted": "russell",
-      "p_predicted": 0.7299,
+      "p_predicted": 0.6956,
       "actual": "russell",
-      "p_actual": 0.7299,
+      "p_actual": 0.6956,
       "predicted_podium": [
         "russell",
         "antonelli",
-        "hadjar"
+        "piastri"
       ],
       "top3": [
         "russell",
         "antonelli",
-        "hadjar"
+        "piastri"
       ],
       "actual_podium": [
         "russell",
@@ -534,9 +534,9 @@
       "season": 2026,
       "round": 2,
       "predicted": "russell",
-      "p_predicted": 0.5728,
+      "p_predicted": 0.5222,
       "actual": "antonelli",
-      "p_actual": 0.2708,
+      "p_actual": 0.3404,
       "predicted_podium": [
         "russell",
         "antonelli",
@@ -558,9 +558,9 @@
       "season": 2026,
       "round": 3,
       "predicted": "antonelli",
-      "p_predicted": 0.725,
+      "p_predicted": 0.7592,
       "actual": "antonelli",
-      "p_actual": 0.725,
+      "p_actual": 0.7592,
       "predicted_podium": [
         "antonelli",
         "russell",
@@ -582,9 +582,9 @@
       "season": 2026,
       "round": 4,
       "predicted": "antonelli",
-      "p_predicted": 0.7502,
+      "p_predicted": 0.6616,
       "actual": "antonelli",
-      "p_actual": 0.7502,
+      "p_actual": 0.6616,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
@@ -606,9 +606,9 @@
       "season": 2026,
       "round": 5,
       "predicted": "russell",
-      "p_predicted": 0.6439,
+      "p_predicted": 0.6471,
       "actual": "antonelli",
-      "p_actual": 0.2432,
+      "p_actual": 0.2631,
       "predicted_podium": [
         "russell",
         "antonelli",
@@ -630,9 +630,9 @@
       "season": 2026,
       "round": 6,
       "predicted": "antonelli",
-      "p_predicted": 0.7254,
+      "p_predicted": 0.8043,
       "actual": "antonelli",
-      "p_actual": 0.7254,
+      "p_actual": 0.8043,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
@@ -653,18 +653,18 @@
     {
       "season": 2026,
       "round": 7,
-      "predicted": "antonelli",
-      "p_predicted": 0.4709,
+      "predicted": "russell",
+      "p_predicted": 0.3802,
       "actual": "hamilton",
-      "p_actual": 0.1494,
+      "p_actual": 0.186,
       "predicted_podium": [
-        "antonelli",
         "russell",
+        "antonelli",
         "hamilton"
       ],
       "top3": [
-        "antonelli",
         "russell",
+        "antonelli",
         "hamilton"
       ],
       "actual_podium": [
@@ -678,9 +678,9 @@
       "season": 2026,
       "round": 8,
       "predicted": "russell",
-      "p_predicted": 0.475,
+      "p_predicted": 0.5074,
       "actual": "russell",
-      "p_actual": 0.475,
+      "p_actual": 0.5074,
       "predicted_podium": [
         "russell",
         "hamilton",
@@ -702,18 +702,18 @@
       "season": 2026,
       "round": 9,
       "predicted": "antonelli",
-      "p_predicted": 0.6961,
+      "p_predicted": 0.7882,
       "actual": "leclerc",
-      "p_actual": 0.0437,
+      "p_actual": 0.0339,
       "predicted_podium": [
         "antonelli",
-        "russell",
-        "hamilton"
+        "hamilton",
+        "russell"
       ],
       "top3": [
         "antonelli",
-        "russell",
-        "hamilton"
+        "hamilton",
+        "russell"
       ],
       "actual_podium": [
         "leclerc",
@@ -726,18 +726,18 @@
       "season": 2026,
       "round": 10,
       "predicted": "antonelli",
-      "p_predicted": 0.5699,
+      "p_predicted": 0.6375,
       "actual": "antonelli",
-      "p_actual": 0.5699,
+      "p_actual": 0.6375,
       "predicted_podium": [
         "antonelli",
-        "russell",
-        "max_verstappen"
+        "max_verstappen",
+        "russell"
       ],
       "top3": [
         "antonelli",
-        "russell",
-        "max_verstappen"
+        "max_verstappen",
+        "russell"
       ],
       "actual_podium": [
         "antonelli",
@@ -750,9 +750,9 @@
       "season": 2026,
       "round": 11,
       "predicted": "norris",
-      "p_predicted": 0.4346,
+      "p_predicted": 0.4214,
       "actual": "norris",
-      "p_actual": 0.4346,
+      "p_actual": 0.4214,
       "predicted_podium": [
         "norris",
         "leclerc",
@@ -774,9 +774,9 @@
       "season": 2026,
       "round": 12,
       "predicted": "norris",
-      "p_predicted": 0.5138,
+      "p_predicted": 0.4936,
       "actual": "norris",
-      "p_actual": 0.5138,
+      "p_actual": 0.4936,
       "predicted_podium": [
         "norris",
         "antonelli",
@@ -798,9 +798,9 @@
       "season": 2026,
       "round": 13,
       "predicted": "russell",
-      "p_predicted": 0.5142,
+      "p_predicted": 0.5392,
       "actual": "antonelli",
-      "p_actual": 0.0641,
+      "p_actual": 0.0606,
       "predicted_podium": [
         "russell",
         "leclerc",
@@ -822,9 +822,9 @@
       "season": 2026,
       "round": 14,
       "predicted": "antonelli",
-      "p_predicted": 0.6915,
+      "p_predicted": 0.7107,
       "actual": "antonelli",
-      "p_actual": 0.6915,
+      "p_actual": 0.7107,
       "predicted_podium": [
         "antonelli",
         "norris",
@@ -846,9 +846,9 @@
       "season": 2026,
       "round": 15,
       "predicted": "russell",
-      "p_predicted": 0.7981,
+      "p_predicted": 0.7993,
       "actual": "russell",
-      "p_actual": 0.7981,
+      "p_actual": 0.7993,
       "predicted_podium": [
         "russell",
         "leclerc",
@@ -870,9 +870,9 @@
       "season": 2026,
       "round": 16,
       "predicted": "max_verstappen",
-      "p_predicted": 0.7744,
+      "p_predicted": 0.7849,
       "actual": "max_verstappen",
-      "p_actual": 0.7744,
+      "p_actual": 0.7849,
       "predicted_podium": [
         "max_verstappen",
         "antonelli",
@@ -894,9 +894,9 @@
       "season": 2026,
       "round": 17,
       "predicted": "max_verstappen",
-      "p_predicted": 0.8353,
+      "p_predicted": 0.8708,
       "actual": "max_verstappen",
-      "p_actual": 0.8353,
+      "p_actual": 0.8708,
       "predicted_podium": [
         "max_verstappen",
         "antonelli",
@@ -918,18 +918,18 @@
       "season": 2026,
       "round": 18,
       "predicted": "antonelli",
-      "p_predicted": 0.6174,
+      "p_predicted": 0.5475,
       "actual": "antonelli",
-      "p_actual": 0.6174,
+      "p_actual": 0.5475,
       "predicted_podium": [
         "antonelli",
         "max_verstappen",
-        "leclerc"
+        "hadjar"
       ],
       "top3": [
         "antonelli",
         "max_verstappen",
-        "leclerc"
+        "hadjar"
       ],
       "actual_podium": [
         "antonelli",
@@ -942,9 +942,9 @@
       "season": 2026,
       "round": 19,
       "predicted": "hamilton",
-      "p_predicted": 0.3456,
+      "p_predicted": 0.2942,
       "actual": "max_verstappen",
-      "p_actual": 0.0936,
+      "p_actual": 0.1027,
       "predicted_podium": [
         "hamilton",
         "russell",
@@ -966,12 +966,12 @@
       "season": 2026,
       "round": 20,
       "predicted": "antonelli",
-      "p_predicted": 0.3429,
+      "p_predicted": 0.533,
       "actual": "norris",
-      "p_actual": 0.333,
+      "p_actual": 0.2484,
       "predicted_podium": [
-        "norris",
         "antonelli",
+        "norris",
         "russell"
       ],
       "top3": [
@@ -990,18 +990,18 @@
       "season": 2026,
       "round": 21,
       "predicted": "max_verstappen",
-      "p_predicted": 0.6378,
+      "p_predicted": 0.7881,
       "actual": "max_verstappen",
-      "p_actual": 0.6378,
+      "p_actual": 0.7881,
       "predicted_podium": [
         "max_verstappen",
-        "antonelli",
-        "norris"
+        "russell",
+        "antonelli"
       ],
       "top3": [
         "max_verstappen",
-        "antonelli",
-        "norris"
+        "russell",
+        "antonelli"
       ],
       "actual_podium": [
         "max_verstappen",

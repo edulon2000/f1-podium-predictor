@@ -259,7 +259,7 @@
       ]
     },
     "t2": {
-      "generated_at": "2026-11-29T00:04:32.738030+00:00",
+      "generated_at": "2026-11-29T00:21:20.022532+00:00",
       "model": {
         "kind": "rank",
         "params": {
@@ -273,8 +273,8 @@
         {
           "driver_id": "antonelli",
           "constructor_id": "mercedes",
-          "p_win": 0.3903,
-          "p_podium": 0.9187,
+          "p_win": 0.4468,
+          "p_podium": 0.9575,
           "grid": 2,
           "name": "Andrea Kimi Antonelli",
           "family_name": "Antonelli",
@@ -284,8 +284,8 @@
         {
           "driver_id": "russell",
           "constructor_id": "mercedes",
-          "p_win": 0.3726,
-          "p_podium": 0.9057,
+          "p_win": 0.366,
+          "p_podium": 0.9312,
           "grid": 1,
           "name": "George Russell",
           "family_name": "Russell",
@@ -295,8 +295,8 @@
         {
           "driver_id": "norris",
           "constructor_id": "mclaren",
-          "p_win": 0.1239,
-          "p_podium": 0.5957,
+          "p_win": 0.1099,
+          "p_podium": 0.6395,
           "grid": 3,
           "name": "Lando Norris",
           "family_name": "Norris",
@@ -304,21 +304,10 @@
           "team": "McLaren"
         },
         {
-          "driver_id": "piastri",
-          "constructor_id": "mclaren",
-          "p_win": 0.0533,
-          "p_podium": 0.27,
-          "grid": 4,
-          "name": "Oscar Piastri",
-          "family_name": "Piastri",
-          "code": "PIA",
-          "team": "McLaren"
-        },
-        {
           "driver_id": "max_verstappen",
           "constructor_id": "red_bull",
-          "p_win": 0.043,
-          "p_podium": 0.2275,
+          "p_win": 0.0373,
+          "p_podium": 0.2307,
           "grid": 6,
           "name": "Max Verstappen",
           "family_name": "Verstappen",
@@ -326,10 +315,21 @@
           "team": "Red Bull"
         },
         {
+          "driver_id": "piastri",
+          "constructor_id": "mclaren",
+          "p_win": 0.026,
+          "p_podium": 0.1585,
+          "grid": 4,
+          "name": "Oscar Piastri",
+          "family_name": "Piastri",
+          "code": "PIA",
+          "team": "McLaren"
+        },
+        {
           "driver_id": "hadjar",
           "constructor_id": "red_bull",
-          "p_win": 0.0111,
-          "p_podium": 0.0577,
+          "p_win": 0.0094,
+          "p_podium": 0.058,
           "grid": 5,
           "name": "Isack Hadjar",
           "family_name": "Hadjar",
@@ -339,7 +339,7 @@
         {
           "driver_id": "leclerc",
           "constructor_id": "ferrari",
-          "p_win": 0.0027,
+          "p_win": 0.0022,
           "p_podium": 0.0105,
           "grid": 7,
           "name": "Charles Leclerc",
@@ -350,24 +350,13 @@
         {
           "driver_id": "hamilton",
           "constructor_id": "ferrari",
-          "p_win": 0.002,
-          "p_podium": 0.0092,
+          "p_win": 0.0018,
+          "p_podium": 0.0097,
           "grid": 9,
           "name": "Lewis Hamilton",
           "family_name": "Hamilton",
           "code": "HAM",
           "team": "Ferrari"
-        },
-        {
-          "driver_id": "lawson",
-          "constructor_id": "rb",
-          "p_win": 0.0002,
-          "p_podium": 0.0005,
-          "grid": 10,
-          "name": "Liam Lawson",
-          "family_name": "Lawson",
-          "code": "LAW",
-          "team": "RB F1 Team"
         },
         {
           "driver_id": "arvid_lindblad",
@@ -378,6 +367,17 @@
           "name": "Arvid Lindblad",
           "family_name": "Lindblad",
           "code": "LIN",
+          "team": "RB F1 Team"
+        },
+        {
+          "driver_id": "lawson",
+          "constructor_id": "rb",
+          "p_win": 0.0002,
+          "p_podium": 0.0002,
+          "grid": 10,
+          "name": "Liam Lawson",
+          "family_name": "Lawson",
+          "code": "LAW",
           "team": "RB F1 Team"
         },
         {
@@ -392,39 +392,6 @@
           "team": "Alpine F1 Team"
         },
         {
-          "driver_id": "bearman",
-          "constructor_id": "haas",
-          "p_win": 0.0001,
-          "p_podium": 0.0005,
-          "grid": 11,
-          "name": "Oliver Bearman",
-          "family_name": "Bearman",
-          "code": "BEA",
-          "team": "Haas F1 Team"
-        },
-        {
-          "driver_id": "bortoleto",
-          "constructor_id": "audi",
-          "p_win": 0.0001,
-          "p_podium": 0.0002,
-          "grid": 13,
-          "name": "Gabriel Bortoleto",
-          "family_name": "Bortoleto",
-          "code": "BOR",
-          "team": "Audi"
-        },
-        {
-          "driver_id": "sainz",
-          "constructor_id": "williams",
-          "p_win": 0.0001,
-          "p_podium": 0.0007,
-          "grid": 16,
-          "name": "Carlos Sainz",
-          "family_name": "Sainz",
-          "code": "SAI",
-          "team": "Williams"
-        },
-        {
           "driver_id": "hulkenberg",
           "constructor_id": "audi",
           "p_win": 0.0,
@@ -436,37 +403,48 @@
           "team": "Audi"
         },
         {
-          "driver_id": "rafael_camara",
+          "driver_id": "sainz",
+          "constructor_id": "williams",
+          "p_win": 0.0,
+          "p_podium": 0.0005,
+          "grid": 16,
+          "name": "Carlos Sainz",
+          "family_name": "Sainz",
+          "code": "SAI",
+          "team": "Williams"
+        },
+        {
+          "driver_id": "bearman",
           "constructor_id": "haas",
           "p_win": 0.0,
-          "p_podium": 0.0,
-          "grid": 18,
-          "name": "Rafael Camara",
-          "family_name": "Camara",
-          "code": "CAM",
+          "p_podium": 0.0005,
+          "grid": 11,
+          "name": "Oliver Bearman",
+          "family_name": "Bearman",
+          "code": "BEA",
           "team": "Haas F1 Team"
         },
         {
-          "driver_id": "alonso",
-          "constructor_id": "aston_martin",
+          "driver_id": "bortoleto",
+          "constructor_id": "audi",
           "p_win": 0.0,
           "p_podium": 0.0002,
-          "grid": 19,
-          "name": "Fernando Alonso",
-          "family_name": "Alonso",
-          "code": "ALO",
-          "team": "Aston Martin"
+          "grid": 13,
+          "name": "Gabriel Bortoleto",
+          "family_name": "Bortoleto",
+          "code": "BOR",
+          "team": "Audi"
         },
         {
-          "driver_id": "bottas",
-          "constructor_id": "cadillac",
+          "driver_id": "colapinto",
+          "constructor_id": "alpine",
           "p_win": 0.0,
-          "p_podium": 0.0005,
-          "grid": 21,
-          "name": "Valtteri Bottas",
-          "family_name": "Bottas",
-          "code": "BOT",
-          "team": "Cadillac F1 Team"
+          "p_podium": 0.0002,
+          "grid": 14,
+          "name": "Franco Colapinto",
+          "family_name": "Colapinto",
+          "code": "COL",
+          "team": "Alpine F1 Team"
         },
         {
           "driver_id": "perez",
@@ -480,15 +458,37 @@
           "team": "Cadillac F1 Team"
         },
         {
-          "driver_id": "colapinto",
-          "constructor_id": "alpine",
+          "driver_id": "rafael_camara",
+          "constructor_id": "haas",
+          "p_win": 0.0,
+          "p_podium": 0.0,
+          "grid": 18,
+          "name": "Rafael Camara",
+          "family_name": "Camara",
+          "code": "CAM",
+          "team": "Haas F1 Team"
+        },
+        {
+          "driver_id": "bottas",
+          "constructor_id": "cadillac",
+          "p_win": 0.0,
+          "p_podium": 0.0005,
+          "grid": 21,
+          "name": "Valtteri Bottas",
+          "family_name": "Bottas",
+          "code": "BOT",
+          "team": "Cadillac F1 Team"
+        },
+        {
+          "driver_id": "alonso",
+          "constructor_id": "aston_martin",
           "p_win": 0.0,
           "p_podium": 0.0002,
-          "grid": 14,
-          "name": "Franco Colapinto",
-          "family_name": "Colapinto",
-          "code": "COL",
-          "team": "Alpine F1 Team"
+          "grid": 19,
+          "name": "Fernando Alonso",
+          "family_name": "Alonso",
+          "code": "ALO",
+          "team": "Aston Martin"
         },
         {
           "driver_id": "stroll",

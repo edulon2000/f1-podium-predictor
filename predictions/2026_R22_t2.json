@@ -4,7 +4,7 @@
   "race_name": "Qatar Grand Prix",
   "race_start_utc": "2026-11-29 16:00:00+00:00",
   "stage": "t2",
-  "generated_at": "2026-11-29T00:04:32.738030+00:00",
+  "generated_at": "2026-11-29T00:21:20.022532+00:00",
   "model": {
     "kind": "rank",
     "params": {
@@ -21,65 +21,58 @@
     {
       "driver_id": "antonelli",
       "constructor_id": "mercedes",
-      "p_win": 0.3903,
-      "p_podium": 0.9187,
+      "p_win": 0.4468,
+      "p_podium": 0.9575,
       "grid": 2
     },
     {
       "driver_id": "russell",
       "constructor_id": "mercedes",
-      "p_win": 0.3726,
-      "p_podium": 0.9057,
+      "p_win": 0.366,
+      "p_podium": 0.9312,
       "grid": 1
     },
     {
       "driver_id": "norris",
       "constructor_id": "mclaren",
-      "p_win": 0.1239,
-      "p_podium": 0.5957,
+      "p_win": 0.1099,
+      "p_podium": 0.6395,
       "grid": 3
-    },
-    {
-      "driver_id": "piastri",
-      "constructor_id": "mclaren",
-      "p_win": 0.0533,
-      "p_podium": 0.27,
-      "grid": 4
     },
     {
       "driver_id": "max_verstappen",
       "constructor_id": "red_bull",
-      "p_win": 0.043,
-      "p_podium": 0.2275,
+      "p_win": 0.0373,
+      "p_podium": 0.2307,
       "grid": 6
+    },
+    {
+      "driver_id": "piastri",
+      "constructor_id": "mclaren",
+      "p_win": 0.026,
+      "p_podium": 0.1585,
+      "grid": 4
     },
     {
       "driver_id": "hadjar",
       "constructor_id": "red_bull",
-      "p_win": 0.0111,
-      "p_podium": 0.0577,
+      "p_win": 0.0094,
+      "p_podium": 0.058,
       "grid": 5
     },
     {
       "driver_id": "leclerc",
       "constructor_id": "ferrari",
-      "p_win": 0.0027,
+      "p_win": 0.0022,
       "p_podium": 0.0105,
       "grid": 7
     },
     {
       "driver_id": "hamilton",
       "constructor_id": "ferrari",
-      "p_win": 0.002,
-      "p_podium": 0.0092,
+      "p_win": 0.0018,
+      "p_podium": 0.0097,
       "grid": 9
-    },
-    {
-      "driver_id": "lawson",
-      "constructor_id": "rb",
-      "p_win": 0.0002,
-      "p_podium": 0.0005,
-      "grid": 10
     },
     {
       "driver_id": "arvid_lindblad",
@@ -89,32 +82,18 @@
       "grid": 8
     },
     {
+      "driver_id": "lawson",
+      "constructor_id": "rb",
+      "p_win": 0.0002,
+      "p_podium": 0.0002,
+      "grid": 10
+    },
+    {
       "driver_id": "gasly",
       "constructor_id": "alpine",
       "p_win": 0.0001,
       "p_podium": 0.0002,
       "grid": 12
-    },
-    {
-      "driver_id": "bearman",
-      "constructor_id": "haas",
-      "p_win": 0.0001,
-      "p_podium": 0.0005,
-      "grid": 11
-    },
-    {
-      "driver_id": "bortoleto",
-      "constructor_id": "audi",
-      "p_win": 0.0001,
-      "p_podium": 0.0002,
-      "grid": 13
-    },
-    {
-      "driver_id": "sainz",
-      "constructor_id": "williams",
-      "p_win": 0.0001,
-      "p_podium": 0.0007,
-      "grid": 16
     },
     {
       "driver_id": "hulkenberg",
@@ -124,25 +103,32 @@
       "grid": 15
     },
     {
-      "driver_id": "rafael_camara",
-      "constructor_id": "haas",
-      "p_win": 0.0,
-      "p_podium": 0.0,
-      "grid": 18
-    },
-    {
-      "driver_id": "alonso",
-      "constructor_id": "aston_martin",
-      "p_win": 0.0,
-      "p_podium": 0.0002,
-      "grid": 19
-    },
-    {
-      "driver_id": "bottas",
-      "constructor_id": "cadillac",
+      "driver_id": "sainz",
+      "constructor_id": "williams",
       "p_win": 0.0,
       "p_podium": 0.0005,
-      "grid": 21
+      "grid": 16
+    },
+    {
+      "driver_id": "bearman",
+      "constructor_id": "haas",
+      "p_win": 0.0,
+      "p_podium": 0.0005,
+      "grid": 11
+    },
+    {
+      "driver_id": "bortoleto",
+      "constructor_id": "audi",
+      "p_win": 0.0,
+      "p_podium": 0.0002,
+      "grid": 13
+    },
+    {
+      "driver_id": "colapinto",
+      "constructor_id": "alpine",
+      "p_win": 0.0,
+      "p_podium": 0.0002,
+      "grid": 14
     },
     {
       "driver_id": "perez",
@@ -152,11 +138,25 @@
       "grid": 22
     },
     {
-      "driver_id": "colapinto",
-      "constructor_id": "alpine",
+      "driver_id": "rafael_camara",
+      "constructor_id": "haas",
+      "p_win": 0.0,
+      "p_podium": 0.0,
+      "grid": 18
+    },
+    {
+      "driver_id": "bottas",
+      "constructor_id": "cadillac",
+      "p_win": 0.0,
+      "p_podium": 0.0005,
+      "grid": 21
+    },
+    {
+      "driver_id": "alonso",
+      "constructor_id": "aston_martin",
       "p_win": 0.0,
       "p_podium": 0.0002,
-      "grid": 14
+      "grid": 19
     },
     {
       "driver_id": "stroll",
