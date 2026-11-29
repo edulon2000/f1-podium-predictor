@@ -12,6 +12,8 @@ P(win | grid slot) after qualifying, P(win | championship position) before — l
 training races: p ∝ p_model^(1−w) · p_baseline^w inside each race (log-linear pooling). The
 weight w is chosen on the tuning seasons (scripts/run_evaluation.py); w = 0 is the plain model.
 
+Ensemble: an equal-weight average of several of the models above (see `Ensemble`).
+
 Era weighting: rows from the same regulation era as the race being predicted get weight
 `same_era_weight`; older eras get 1. On 2023–24 this means "2022+ rows count more", the closest
 analogue to "2026 rows count more" that can actually be validated before 2026.
@@ -218,6 +220,46 @@ class ModelSpec:
             return pd.DataFrame({"p_win": p_win, "p_podium": p_pod})
         return pd.DataFrame({"p_win": fitted["win"].predict_proba(X)[:, 1],
                              "p_podium": fitted["podium"].predict_proba(X)[:, 1]})
+
+    def as_predictor(self):
+        def predict(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+            return self.predict(self.fit(train, int(test["season"].iloc[0])), test)
+        return predict
+
+
+@dataclass
+class Ensemble:
+    """Equal-weight average of several models.
+
+    Each member is fitted on its own; its win and podium chances are normalised inside each race
+    (sum 1 and 3) and the ensemble is their plain mean. Nothing is tuned: when no single model is
+    best in every era, the average is rarely the worst and often close to the best.
+    The per-driver "why" comes from the first member (the average of different models has no
+    common scale for feature effects).
+    """
+
+    members: list[ModelSpec]
+    kind: str = "ensemble"
+
+    @property
+    def features(self) -> list[str]:
+        return list(dict.fromkeys(f for m in self.members for f in m.features))
+
+    @property
+    def explainer(self) -> ModelSpec:
+        return self.members[0]
+
+    def fit(self, train: pd.DataFrame, target_season: int) -> list[dict]:
+        return [m.fit(train, target_season) for m in self.members]
+
+    def predict(self, fitted: list[dict], test: pd.DataFrame) -> pd.DataFrame:
+        keys = race_keys(test)
+        out = {}
+        for col, total in (("p_win", 1.0), ("p_podium", 3.0)):
+            parts = [_per_race(m.predict(f, test)[col].to_numpy(dtype=float), keys, total)
+                     for m, f in zip(self.members, fitted, strict=True)]
+            out[col] = np.mean(parts, axis=0)
+        return pd.DataFrame(out)
 
     def as_predictor(self):
         def predict(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
