@@ -503,30 +503,6 @@
         "piastri"
       ],
       "pole_won": true
-    },
-    {
-      "season": 2026,
-      "round": 22,
-      "predicted": "antonelli",
-      "p_predicted": 0.3419,
-      "actual": "antonelli",
-      "p_actual": 0.3419,
-      "predicted_podium": [
-        "antonelli",
-        "max_verstappen",
-        "russell"
-      ],
-      "top3": [
-        "antonelli",
-        "max_verstappen",
-        "norris"
-      ],
-      "actual_podium": [
-        "antonelli",
-        "russell",
-        "piastri"
-      ],
-      "pole_won": false
     }
   ],
   "t2": [
@@ -1033,30 +1009,6 @@
         "piastri"
       ],
       "pole_won": true
-    },
-    {
-      "season": 2026,
-      "round": 22,
-      "predicted": "russell",
-      "p_predicted": 0.4351,
-      "actual": "antonelli",
-      "p_actual": 0.344,
-      "predicted_podium": [
-        "antonelli",
-        "russell",
-        "norris"
-      ],
-      "top3": [
-        "russell",
-        "antonelli",
-        "norris"
-      ],
-      "actual_podium": [
-        "antonelli",
-        "russell",
-        "piastri"
-      ],
-      "pole_won": false
     }
   ]
 }

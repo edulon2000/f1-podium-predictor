@@ -409,6 +409,8 @@ export default function RaceDetailPage() {
               <span className="label whitespace-nowrap">
                 {d.kind === 'backtest' ? (
                   <Tip text={EXPLAIN.backtest}>Replay — not published in advance</Tip>
+                ) : d.status === 'done' ? (
+                  'Published before the race'
                 ) : (
                   'Live prediction'
                 )}
@@ -439,10 +441,12 @@ export default function RaceDetailPage() {
                 <SlopeChart drivers={d.drivers} stage={stage} />
               </section>
 
-              <section>
-                <SectionTitle eyebrow="What weighed most in the forecast">The model’s reasons</SectionTitle>
-                <Reasons detail={d} stage={stage} />
-              </section>
+              {d.stages[stage] && (
+                <section>
+                  <SectionTitle eyebrow="What weighed most in the forecast">The model’s reasons</SectionTitle>
+                  <Reasons detail={d} stage={stage} />
+                </section>
+              )}
 
               <section className="grid gap-12 lg:grid-cols-2">
                 <div>

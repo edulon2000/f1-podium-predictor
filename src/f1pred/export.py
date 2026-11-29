@@ -212,6 +212,7 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
                 "practice_longrun_gap_pct": _num(x.fp_longrun_gap_pct, 3),
             })
         stages = {}
+        live = live_block(rnd)
         for stage, spec in specs.items():
             fitted = spec.fit(train, season)
             pred = spec.predict(fitted, test)
@@ -239,6 +240,8 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
                 "winner_reasons": None if wi is None or wi == fav else top_reasons(contrib.loc[wi]),
             }
             winner = pp[pp.win == 1]
+            if stage in live:  # published before the race: scored in the live record instead
+                continue
             summary[stage].append({
                 "season": season, "round": int(rnd),
                 "predicted": pp.loc[fav, "driver_id"], "p_predicted": _num(pp.loc[fav, "p_win"]),
@@ -250,9 +253,20 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
                 "actual_podium": list(pp[pp.podium == 1].sort_values("finish_pos").driver_id),
                 "pole_won": bool((winner.grid_f == 1).any()),
             })
-        details[rnd] = {**header(rnd), "status": "done", "kind": "backtest",
+        for stage, block in live.items():
+            # Published before the race: the page shows those odds, not the replay's, and
+            # drops the replay's reasons (they explain another model's favourite).
+            by_id = {p["driver_id"]: p for p in block["predictions"]}
+            order = sorted(by_id, key=lambda i: -by_id[i]["p_win"])
+            for row in rows:
+                p = by_id.get(row["driver_id"], {})
+                row[f"{stage}_p_win"] = p.get("p_win")
+                row[f"{stage}_p_podium"] = p.get("p_podium")
+                row[f"{stage}_rank"] = order.index(row["driver_id"]) + 1 if p else None
+            stages.pop(stage, None)
+        details[rnd] = {**header(rnd), "status": "done", "kind": "live" if live else "backtest",
                         "drivers": sorted(rows, key=lambda r: r["finish"] or 99),
-                        "stages": stages, "live": live_block(rnd)}
+                        "stages": stages, "live": live}
         log.info("details %s R%s", season, rnd)
 
     # upcoming races that already have a live prediction
