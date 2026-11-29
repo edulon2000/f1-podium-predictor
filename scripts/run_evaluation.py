@@ -1,4 +1,4 @@
-"""Tune on 2023–24 (walk-forward), evaluate the chosen configs once on the 2025–26 holdout.
+"""Tune on 2019–24 (walk-forward), evaluate the chosen configs on the 2025–26 holdout.
 
     uv run python scripts/run_evaluation.py
 
@@ -7,10 +7,16 @@ Compares, for each stage (before / after qualifying):
   "cond" (plus + track speed and heat records);
 - models: logistic regression, LightGBM classifiers, LightGBM learning-to-rank;
 - era weight for the current rules era (1 vs 3);
+- for the logistic regression, a "wet_boost" that lets the rain features weigh more (1, 3, 10);
 - then, for the chosen config, the weight of a blend with the calibrated baseline
-  (P(win | grid) after qualifying, P(win | standings) before), also picked on 2023–24.
+  (P(win | grid) after qualifying, P(win | standings) before), also picked on 2019–24.
 
-Selection uses only 2023–24 (log-loss of the winner). The holdout is looked at afterwards.
+Selection rule (fixed before the run): on 2019–24, take the lowest log-loss of the winner; every
+config within one standard error of it counts as a tie, and among ties the simplest wins (fewer
+features: base < plus < cond; then logreg < lgbm < rank; then lower log-loss). With ~22 winners a
+season, smaller differences are mostly luck, and the simpler model is the safer bet.
+The holdout is looked at afterwards (it was seen in earlier phases, so it is no longer a blind
+test; noted in the report).
 Writes reports/evaluation.json, reports/EVALUATION.md, configs/model_t1.json / model_t2.json.
 """
 
@@ -43,17 +49,18 @@ from f1pred.features import (
 )
 from f1pred.model import ModelSpec, pool, race_keys
 
-TUNE = (2023, 2024)
+TUNE = (2019, 2024)
+EVERY = 3  # refit every 3 races while tuning (still trained on earlier races only)
 HOLDOUT = {"holdout 2025–26": (2025, 2026), "2026 only": (2026, 2026)}
 WEIGHTS = [1.0, 3.0]
 PARAMS = {
-    "logreg": [{"C": 0.03}],
+    "logreg": [{"C": 0.03}, {"C": 0.1}, {"C": 0.03, "wet_boost": 3.0},
+               {"C": 0.03, "wet_boost": 10.0}],
     "lgbm": [{"n_estimators": 200, "num_leaves": 7, "min_child_samples": 60}],
-    "rank": [
-        {"n_estimators": 200, "num_leaves": 7, "min_child_samples": 40},
-        {"n_estimators": 400, "num_leaves": 15, "min_child_samples": 30, "learning_rate": 0.02},
-    ],
+    "rank": [{"n_estimators": 200, "num_leaves": 7, "min_child_samples": 40}],
 }
+SIMPLER = {"base": 0, "plus": 1, "cond": 2}
+KIND_ORDER = {"logreg": 0, "lgbm": 1, "rank": 2}
 FEATURES = {
     "t1": {"base": T1_FEATURES, "plus": T1_FEATURES_PLUS, "cond": T1_FEATURES_COND},
     "t2": {"base": T2_FEATURES, "plus": T2_FEATURES_PLUS, "cond": T2_FEATURES_COND},
@@ -73,12 +80,28 @@ KEEP = [
     "brier_win",
     "logloss_podium",
     "races",
+    "logloss_win_se",
 ]
 
 
-def run(frame, predictor, window, every=1):
-    m = metrics(walk_forward(frame, predictor, races_between(frame, *window), retrain_every=every))
+def run(frame, predictor, window, every=1, races=None):
+    races = races if races is not None else races_between(frame, *window)
+    m = metrics(walk_forward(frame, predictor, races, retrain_every=every))
     return {k: round(float(v), 4) for k, v in m.items() if k in KEEP}
+
+
+def pick(results: list) -> ModelSpec:
+    """One-standard-error rule: the simplest config whose log-loss is within 1 SE of the best."""
+    best_ll, _, best_m = min(results, key=lambda x: x[0])
+    ties = [r for r in results if r[0] <= best_ll + best_m["logloss_win_se"]]
+    ties.sort(key=lambda r: (SIMPLER[r[1].feature_set], KIND_ORDER[r[1].kind], r[0]))
+    return ties[0][1]
+
+
+def wet_races(frame, window) -> list[tuple[int, int]]:
+    wet = frame[frame["wet_race"].astype("boolean").fillna(False).astype(bool)]
+    keys = set(zip(wet.season, wet["round"], strict=True))
+    return [r for r in races_between(frame, *window) if r in keys]
 
 
 def describe(spec: ModelSpec) -> dict:
@@ -98,7 +121,7 @@ def tune_blend(frame, spec: ModelSpec, stage: str) -> tuple[float, list[dict]]:
 
     Pooling is applied to walk-forward predictions, exactly as ModelSpec.predict does it."""
     races = races_between(frame, *TUNE)
-    pm = walk_forward(frame, spec.as_predictor(), races, retrain_every=2)
+    pm = walk_forward(frame, spec.as_predictor(), races, retrain_every=EVERY)
     pb = walk_forward(frame, BASELINES[stage][BLEND_BASELINE[stage]], races)
     assert (pm[["season", "round", "driver_id"]].to_numpy()
             == pb[["season", "round", "driver_id"]].to_numpy()).all()
@@ -122,8 +145,10 @@ def main() -> None:
         results: list[tuple[float, ModelSpec, dict]] = []
         for (fset, feats), (kind, plist) in itertools.product(sets.items(), PARAMS.items()):
             for params, w in itertools.product(plist, WEIGHTS):
+                if "wet_boost" in params and fset == "base":
+                    continue  # the base set has no rain features
                 spec = ModelSpec(kind, feats, same_era_weight=w, params=params, feature_set=fset)
-                m = run(frame, spec.as_predictor(), TUNE, every=2)
+                m = run(frame, spec.as_predictor(), TUNE, every=EVERY)
                 report["tuning"].append({"stage": stage, **describe(spec), **m})
                 results.append((m["logloss_win"], spec, m))
                 print(
@@ -136,7 +161,7 @@ def main() -> None:
             report["tuning"].append({"stage": stage, "kind": name, **run(frame, pred, TUNE)})
 
         results.sort(key=lambda x: x[0])
-        model_only = results[0][1]
+        model_only = pick(results)
         w, rows = tune_blend(frame, model_only, stage)
         report["blend"] += rows
         print(f"[{time.time() - t0:5.0f}s] blend {stage}: weight {w}", flush=True)
@@ -150,15 +175,20 @@ def main() -> None:
         )
         best_base = next(s for _, s, _ in results if s.feature_set == "base")
         best_plus = next(s for _, s, _ in results if s.feature_set == "plus")
+        lowest = results[0][1]
         # Holdout: the chosen config, the same model without the blend, the best "plus" and the
         # best "base" configs (earlier phases), and the baselines.
         contenders = {"chosen": chosen}
         if chosen.blend_weight:
             contenders["model only"] = model_only
-        for role, spec in (("best plus", best_plus), ("best base", best_base)):
-            if spec is not model_only:
+        for role, spec in (("lowest log-loss", lowest), ("best plus", best_plus),
+                           ("best base", best_base)):
+            if all(spec is not c for c in [model_only, *contenders.values()]):
                 contenders[role] = spec
-        for label, window in HOLDOUT.items():
+        windows = {label: (window, None) for label, window in HOLDOUT.items()}
+        wet = wet_races(frame, (2025, 2026))
+        windows[f"wet races 2025–26 ({len(wet)})"] = ((2025, 2026), wet)
+        for label, (window, races) in windows.items():
             for role, spec in contenders.items():
                 report["holdout"].append(
                     {
@@ -167,7 +197,7 @@ def main() -> None:
                         "role": role,
                         "model": spec.kind,
                         **describe(spec),
-                        **run(frame, spec.as_predictor(), window),
+                        **run(frame, spec.as_predictor(), window, races=races),
                     }
                 )
             for name, pred in BASELINES[stage].items():
@@ -177,7 +207,7 @@ def main() -> None:
                         "window": label,
                         "role": "baseline",
                         "model": name,
-                        **run(frame, pred, window),
+                        **run(frame, pred, window, races=races),
                     }
                 )
             print(f"[{time.time() - t0:5.0f}s] holdout {stage} {label} done", flush=True)
@@ -195,8 +225,8 @@ def write_markdown(report: dict) -> None:
         "# Evaluation",
         "",
         "Walk-forward: every race is predicted by a model trained only on earlier races.",
-        f"Configs were chosen on {TUNE[0]}–{TUNE[1]} (log-loss of the winner), then evaluated "
-        "once on the 2025–26 holdout.",
+        f"Configs were chosen on {TUNE[0]}–{TUNE[1]} (log-loss of the winner, simplest config "
+        "within one standard error), then evaluated on the 2025–26 holdout.",
         "",
         "- `winner_acc`: the favourite won. `winner_top3`: the winner was among our 3 most "
         "likely. `podium_hit`: share of the podium in our predicted top 3. `logloss_win`: "
@@ -210,7 +240,7 @@ def write_markdown(report: dict) -> None:
     ]
     for stage, title in (("t1", "Before qualifying (T1)"), ("t2", "After qualifying (T2)")):
         lines += [f"## {title}", "", f"Chosen: `{json.dumps(report['chosen'][stage])}`", ""]
-        for window in HOLDOUT:
+        for window in h[h.stage == stage].window.unique():
             sub = h[(h.stage == stage) & (h.window == window)]
             cols = ["role", "model", "feature_set", "same_era_weight"] + KEEP
             lines += [
@@ -222,7 +252,7 @@ def write_markdown(report: dict) -> None:
         bl = pd.DataFrame(report.get("blend", []))
         if len(bl):
             lines += [
-                "<details><summary>Blend weight (2023–24)</summary>",
+                f"<details><summary>Blend weight ({TUNE[0]}–{TUNE[1]})</summary>",
                 "",
                 bl[bl.stage == stage].drop(columns="stage").to_markdown(index=False,
                                                                          floatfmt=".3f"),
@@ -233,7 +263,7 @@ def write_markdown(report: dict) -> None:
         sub = tu[tu.stage == stage].sort_values("logloss_win")
         cols = ["kind", "feature_set", "params", "same_era_weight"] + KEEP
         lines += [
-            "<details><summary>Tuning grid (2023–24)</summary>",
+            f"<details><summary>Tuning grid ({TUNE[0]}–{TUNE[1]})</summary>",
             "",
             sub[[c for c in cols if c in sub]].to_markdown(index=False, floatfmt=".3f"),
             "",

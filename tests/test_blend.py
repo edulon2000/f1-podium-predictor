@@ -40,3 +40,13 @@ def test_spec_without_weight_ignores_the_baseline():
     assert "base" not in spec.fit(train, 2020)
     spec.blend_weight = 0.5
     assert "base" in spec.fit(train, 2020)
+
+
+def test_wet_boost_scales_only_the_rain_columns():
+    from f1pred.model import ColumnBoost
+    X = np.ones((2, 3))
+    out = ColumnBoost((1,), 3.0).fit_transform(X)
+    assert (out[:, 1] == 3).all() and (out[:, [0, 2]] == 1).all()
+    spec = ModelSpec("logreg", ["ds_pos", "drv_wet_skill"], params={"C": 0.03, "wet_boost": 10})
+    assert spec.make()[2].idx == (1,)
+    assert "wet_boost" not in ModelSpec("lgbm", ["x"], params={"wet_boost": 3}).make().get_params()

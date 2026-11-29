@@ -76,6 +76,9 @@ def metrics(preds: pd.DataFrame) -> dict[str, float]:
     m = pd.DataFrame(rows)
     out = m.mean().to_dict()
     out["races"] = len(m)
+    # standard error of the mean log-loss: differences smaller than this are mostly luck
+    n = len(m)
+    out["logloss_win_se"] = float(m["logloss_win"].std(ddof=1) / np.sqrt(n)) if n > 1 else np.nan
     return out
 
 

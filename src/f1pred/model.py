@@ -24,12 +24,36 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier, LGBMRanker
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from f1pred.features import era_of
+
+# Rain features: "wet_boost" lets the logistic regression give them more weight. Rain races are
+# rare (~3 a season), so the regularisation shrinks these coefficients the most.
+WET_FEATURES = {"drv_wet_skill", "team_wet_skill", "wx_rain_d1", "wx_rain_d2", "wet_prob_d1",
+                "wet_prob_d2", "drv_wet_x_d1", "drv_wet_x_d2", "team_wet_x_d1", "team_wet_x_d2"}
+
+
+class ColumnBoost(BaseEstimator, TransformerMixin):
+    """Multiply some (already standardised) columns by k. With an L2 penalty this divides their
+    penalty by k², i.e. the model may give them a larger weight if the data supports it."""
+
+    def __init__(self, idx: tuple[int, ...] = (), k: float = 1.0):
+        self.idx = idx
+        self.k = k
+
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X):
+        X = np.array(X, dtype=float, copy=True)
+        if self.idx and self.k != 1.0:
+            X[:, list(self.idx)] *= self.k
+        return X
 
 LGBM_DEFAULTS = dict(n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=40,
                      subsample=0.8, subsample_freq=1, colsample_bytree=0.8, reg_lambda=1.0,
@@ -129,15 +153,19 @@ class ModelSpec:
 
     def make(self):
         if self.kind == "logreg":
+            # the imputer keeps the feature columns first (indicators are appended after them)
+            idx = tuple(i for i, f in enumerate(self.features) if f in WET_FEATURES)
             return make_pipeline(
                 SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
                 StandardScaler(),
+                ColumnBoost(idx, float(self.params.get("wet_boost", 1.0))),
                 LogisticRegression(C=self.params.get("C", 0.1), max_iter=2000),
             )
+        tree_params = {k: v for k, v in self.params.items() if k != "wet_boost"}
         if self.kind == "lgbm":
-            return LGBMClassifier(**{**LGBM_DEFAULTS, **self.params})
+            return LGBMClassifier(**{**LGBM_DEFAULTS, **tree_params})
         if self.kind == "rank":
-            return LGBMRanker(objective="lambdarank", **{**LGBM_DEFAULTS, **self.params})
+            return LGBMRanker(objective="lambdarank", **{**LGBM_DEFAULTS, **tree_params})
         raise ValueError(self.kind)
 
     def fit(self, train: pd.DataFrame, target_season: int) -> dict:
