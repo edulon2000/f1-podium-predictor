@@ -50,3 +50,13 @@ def test_wet_boost_scales_only_the_rain_columns():
     spec = ModelSpec("logreg", ["ds_pos", "drv_wet_skill"], params={"C": 0.03, "wet_boost": 10})
     assert spec.make()[2].idx == (1,)
     assert "wet_boost" not in ModelSpec("lgbm", ["x"], params={"wet_boost": 3}).make().get_params()
+
+
+def test_logreg_explanations_work_with_the_rain_boost_step():
+    from f1pred.explain import contributions
+    spec = ModelSpec("logreg", ["x", "drv_wet_skill"], params={"C": 0.1})
+    train = pd.DataFrame({"x": [0.0, 1.0, 0.0, 1.0], "drv_wet_skill": [0.1, 0.3, np.nan, 0.2],
+                          "win": [0, 1, 0, 1], "podium": [0, 1, 0, 1], "era": [0] * 4,
+                          "season": [2020] * 4})
+    out = contributions(spec, spec.fit(train, 2020), train)
+    assert out.shape == (4, 2) and np.allclose(out.mean(), 0)

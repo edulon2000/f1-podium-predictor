@@ -49,6 +49,7 @@ class ColumnBoost(BaseEstimator, TransformerMixin):
         self.k = k
 
     def fit(self, X, y=None):
+        self.n_features_in_ = np.shape(X)[1]  # marks it fitted (pipeline slices check this)
         return self
 
     def transform(self, X):
