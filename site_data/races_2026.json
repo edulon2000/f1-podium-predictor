@@ -536,9 +536,17 @@
     "quali_utc": "2026-11-28T18:00:00+00:00",
     "fp1_utc": "2026-11-27T13:30:00+00:00",
     "is_sprint_weekend": false,
-    "status": "upcoming",
-    "winner": null,
-    "pole_driver_id": null,
+    "status": "done",
+    "winner": {
+      "driver_id": "antonelli",
+      "name": "Andrea Kimi Antonelli",
+      "family_name": "Antonelli",
+      "code": "ANT",
+      "number": 12,
+      "team": "Mercedes",
+      "grid": 2
+    },
+    "pole_driver_id": "russell",
     "prediction_stages": [
       "t1",
       "t2"

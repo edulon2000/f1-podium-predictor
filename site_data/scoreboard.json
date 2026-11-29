@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "race": "2026 R22",
+    "stage": "t1",
+    "predicted": "antonelli",
+    "actual": "antonelli",
+    "p_actual_winner": 0.312,
+    "winner_correct": true,
+    "podium_hit": 0.667,
+    "season": 2026,
+    "round": 22,
+    "pole_won": false
+  },
+  {
+    "race": "2026 R22",
+    "stage": "t2",
+    "predicted": "antonelli",
+    "actual": "antonelli",
+    "p_actual_winner": 0.447,
+    "winner_correct": true,
+    "podium_hit": 0.667,
+    "season": 2026,
+    "round": 22,
+    "pole_won": false
+  }
+]

@@ -1,0 +1,3 @@
+race,stage,predicted,actual,p_actual_winner,winner_correct,podium_hit
+2026 R22,t1,antonelli,antonelli,0.312,True,0.667
+2026 R22,t2,antonelli,antonelli,0.447,True,0.667
