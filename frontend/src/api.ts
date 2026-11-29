@@ -86,7 +86,7 @@ export interface EvalRow {
   model: string
   winner_acc: number
   winner_top3?: number
-  role?: 'chosen' | 'best base' | 'baseline'
+  role?: 'chosen' | 'model only' | 'best plus' | 'best base' | 'baseline'
   feature_set?: string
   podium_hit: number
   logloss_win: number

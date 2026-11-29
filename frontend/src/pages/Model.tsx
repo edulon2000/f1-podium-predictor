@@ -14,8 +14,13 @@ const MODEL_LABEL: Record<string, string> = {
   'B2p P(win | standings)': 'Leader, calibrated by standings',
 }
 const label = (m: string) => MODEL_LABEL[m] ?? m
-const rowLabel = (r: EvalRow) =>
-  r.role === 'chosen' ? `${label(r.model)} — current` : r.role === 'best base' ? `${label(r.model)} — previous version` : label(r.model)
+const ROLE_SUFFIX: Record<string, string> = {
+  chosen: 'current',
+  'model only': 'current, without the grid/standings blend',
+  'best plus': 'previous version',
+  'best base': 'first version',
+}
+const rowLabel = (r: EvalRow) => (r.role && ROLE_SUFFIX[r.role] ? `${label(r.model)} — ${ROLE_SUFFIX[r.role]}` : label(r.model))
 const isBaseline = (m: string) => m.startsWith('B')
 // All-or-nothing baselines (100% on one driver): log-loss is not meaningful for them.
 const isDeterministic = (m: string) => isBaseline(m) && !m.startsWith('B1p') && !m.startsWith('B2p')
@@ -85,7 +90,7 @@ function Results({ rows, stage }: { rows: EvalRow[]; stage: Stage }) {
 
 const STEPS = [
   ['Data', 'Every race since 2014 from Jolpica-F1 (results, grid, qualifying, standings), practice laps, tyres and the starting grid from OpenF1 since 2023, and race weather from Open-Meteo (measured since 2014, forecasts since 2024).'],
-  ['Features', 'Championship position, recent form of driver and team, qualifying pace, reliability, history at the track, the rain forecast and each driver’s record in the rain and on street circuits, rating systems like those used in chess and, after qualifying, the grid. Anything that depends on a race result only enters the following races.'],
+  ['Features', 'Championship position, recent form of driver and team, qualifying pace, reliability, history at the track, the rain and temperature forecast, each driver’s and team’s record in the rain, in the heat, on street circuits and on fast or slow tracks, rating systems like those used in chess and, after qualifying, the grid. Before qualifying, the result is lightly blended with the win rate by championship position. Anything that depends on a race result only enters the following races.'],
   ['Leakage tests', "Automated tests scramble a race's result and check its own features don't move, and that features built before a race match those built after it."],
   ['Validation', 'Walk-forward: each race is predicted by a model trained only on earlier races. Settings were chosen on 2023–24, then checked once on 2025–26.'],
   ['2026 weighting', 'The 2026 cars follow new rules, so how much races from the current rules era weigh in training is tuned. On the 2023–24 tuning races the current models did best with equal weights, so older races count as much as recent ones.'],
