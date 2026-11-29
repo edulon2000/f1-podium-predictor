@@ -22,8 +22,10 @@ from f1pred.data import load_tables
 from f1pred.evaluate import metrics, normalize
 from f1pred.features import (
     T1_FEATURES,
+    T1_FEATURES_COND,
     T1_FEATURES_PLUS,
     T2_FEATURES,
+    T2_FEATURES_COND,
     T2_FEATURES_PLUS,
     build_features,
 )
@@ -33,6 +35,7 @@ log = logging.getLogger("f1pred.predict")
 STAGE_FEATURES = {
     ("t1", "base"): T1_FEATURES, ("t2", "base"): T2_FEATURES,
     ("t1", "plus"): T1_FEATURES_PLUS, ("t2", "plus"): T2_FEATURES_PLUS,
+    ("t1", "cond"): T1_FEATURES_COND, ("t2", "cond"): T2_FEATURES_COND,
 }
 DEFAULT_SPEC = {"kind": "logreg", "params": {"C": 0.1}, "same_era_weight": 3.0}
 

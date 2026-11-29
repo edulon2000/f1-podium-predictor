@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 
 from f1pred.features import T1_FEATURES_PLUS as T1_FEATURES
+from f1pred.features import T2_FEATURES_COND, build_features
 from f1pred.features import T2_FEATURES_PLUS as T2_FEATURES
-from f1pred.features import build_features
 
 DRIVERS = ["a", "b", "c", "d", "e", "f"]
 TEAM = {"a": "t1", "b": "t1", "c": "t2", "d": "t2", "e": "t3", "f": "t3"}
@@ -56,6 +56,11 @@ def synthetic(seed=0, seasons=(2025, 2026), rounds=5):
                         "fc_d2_temp_c": 22.0, "fc_live_rain_mm": np.nan,
                         "fc_live_temp_c": np.nan} for r in races])
     wx["wet_race"] = wx["actual_rain_mm"] >= 0.5
+    # track speed and heat: own generator, so the draws above stay as they were
+    extra = np.random.default_rng(99)
+    wx["actual_temp_c"] = extra.uniform(10, 34, len(wx))
+    for row in res:
+        row["fastest_lap_avg_kph"] = 180 + 10 * int(row["round"]) + float(extra.random())
     return {
         "weather": wx,
         "races": pd.DataFrame(races), "results": pd.DataFrame(res),
@@ -158,3 +163,22 @@ def test_quali_times_fall_back_to_openf1_laps_then_published_position():
     f = rows(build_features(t), 2026, 5)
     assert f.loc["f", "quali_rank"] == 1 and f.loc["f", "quali_gap_pct"] == 0
     assert f.loc["a", "quali_gap_pct"] == pytest.approx((81.5 / 80 - 1) * 100)
+
+
+NEW_COND = [c for c in T2_FEATURES_COND if c not in T2_FEATURES]
+
+
+def test_track_and_heat_records_ignore_the_race_itself():
+    t = synthetic()
+    base = build_features(t)
+    t2 = {k: v.copy() for k, v in t.items()}
+    m = (t2["results"].season == 2026) & (t2["results"]["round"] == 3)
+    t2["results"].loc[m, "position"] = t2["results"].loc[m, "position"].values[::-1]
+    t2["results"].loc[m, "fastest_lap_avg_kph"] = 400.0
+    wm = (t2["weather"].season == 2026) & (t2["weather"]["round"] == 3)
+    t2["weather"].loc[wm, "actual_temp_c"] = 45.0
+    pert = build_features(t2)
+    pd.testing.assert_frame_equal(rows(base, 2026, 3)[NEW_COND], rows(pert, 2026, 3)[NEW_COND])
+    # alive: a track's speed is known from earlier seasons, and the records move later on
+    assert rows(base, 2026, 3)["track_speed_idx"].notna().all()
+    assert not rows(base, 2026, 5)[NEW_COND].equals(rows(pert, 2026, 5)[NEW_COND])

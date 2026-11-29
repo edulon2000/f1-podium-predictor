@@ -120,6 +120,12 @@ T1_FEATURES_PLUS = T1_FEATURES + T1_EXTRA
 T2_FEATURES_PLUS = T2_FEATURES + T2_EXTRA
 T1_FEATURES_PRO = T1_FEATURES_PLUS + PRACTICE_EXTRA
 T2_FEATURES_PRO = T2_FEATURES_PLUS + PRACTICE_EXTRA
+# Track type and heat: how each driver/team does on fast vs slow tracks and hot vs cool days.
+TRACK_HEAT_COMMON = ["track_speed_idx", "drv_speed_x", "team_speed_x"]
+T1_FEATURES_COND = T1_FEATURES_PLUS + TRACK_HEAT_COMMON + ["drv_heat_x_d2", "team_heat_x_d2"]
+T2_FEATURES_COND = T2_FEATURES_PLUS + TRACK_HEAT_COMMON + ["drv_heat_x_d1", "team_heat_x_d1"]
+SLOW_TRACK, FAST_TRACK = 0.95, 1.05  # circuit speed index (fastest-lap speed / season median)
+COOL_C, HOT_C, MILD_C = 19.0, 27.0, 23.0  # race-window air temperature (~quartiles 2014-26)
 
 STREET_CIRCUITS = {
     "monaco",
@@ -364,6 +370,7 @@ def build_features(
 
     # ---- race conditions, driver skills in those conditions, ratings (Phase 3) ----
     base = _condition_features(base, t)
+    base = _track_heat_features(base, t)
     base = _elo_features(base)
 
     return base
@@ -638,6 +645,52 @@ def _condition_features(base: pd.DataFrame, t: dict) -> pd.DataFrame:
         base, "driver_id", good, street, k=4.0
     ) - _shrunk_lag_mean(base, "driver_id", good, permanent, k=4.0)
     base["drv_street_x"] = base["drv_street_delta"] * base["is_street"]
+    return base
+
+
+def circuit_speed_index(t: dict, base: pd.DataFrame) -> pd.Series:
+    """How fast a circuit is, known before the race: the mean, over *earlier seasons* at the same
+    circuit, of the race's median fastest-lap speed divided by that season's median race.
+    ~0.76 Monaco, ~1.0 an average track, ~1.17 Monza. NaN for a circuit with no history."""
+    res = t["results"]
+    if "fastest_lap_avg_kph" not in res:
+        return pd.Series(np.nan, index=base.index)
+    kph = (res.groupby(["season", "round"])["fastest_lap_avg_kph"].median().rename("kph")
+           .reset_index().merge(t["races"][["season", "round", "circuit_id"]],
+                                on=["season", "round"]))
+    kph["rel"] = kph["kph"] / kph.groupby("season")["kph"].transform("median")
+    per = (kph.dropna(subset=["rel"]).groupby(["circuit_id", "season"])["rel"].mean()
+           .reset_index().sort_values("season"))
+    per["speed"] = per.groupby("circuit_id")["rel"].transform(lambda x: x.expanding().mean())
+    left = (base[["circuit_id", "season"]].drop_duplicates().sort_values("season")
+            .astype({"season": "int64"}))
+    known = pd.merge_asof(left, per[["circuit_id", "season", "speed"]].astype({"season": "int64"}),
+                          on="season", by="circuit_id", allow_exact_matches=False)
+    key = pd.MultiIndex.from_frame(base[["circuit_id", "season"]].astype({"season": "int64"}))
+    return pd.Series(known.set_index(["circuit_id", "season"])["speed"].reindex(key).to_numpy(),
+                     index=base.index)
+
+
+def _track_heat_features(base: pd.DataFrame, t: dict) -> pd.DataFrame:
+    """Driver/team record on fast vs slow tracks and in hot vs cool races, scaled by how fast
+    this track is and how hot the forecast is. Records use earlier races only (same shrinkage as
+    the rain record); the race being predicted contributes its circuit and its forecast."""
+    base["track_speed_idx"] = circuit_speed_index(t, base)
+    finished = base["finish_norm"].notna()
+    good = 1 - base["finish_norm"]  # 1 = won, 0 = last
+    speed = base["track_speed_idx"]
+    fast, slow = finished & (speed >= FAST_TRACK), finished & (speed <= SLOW_TRACK)
+    temp = base["actual_temp_c"] if "actual_temp_c" in base else pd.Series(np.nan, base.index)
+    hot, cool = finished & (temp >= HOT_C), finished & (temp <= COOL_C)
+    for by, who in (("driver_id", "drv"), ("lineage", "team")):
+        fast_delta = _shrunk_lag_mean(base, by, good, fast, k=4.0) - _shrunk_lag_mean(
+            base, by, good, slow, k=4.0)
+        base[f"{who}_speed_x"] = fast_delta * (speed - 1).fillna(0)
+        heat_delta = _shrunk_lag_mean(base, by, good, hot, k=4.0) - _shrunk_lag_mean(
+            base, by, good, cool, k=4.0)
+        for d in ("d1", "d2"):
+            heat = ((base[f"wx_temp_{d}"] - MILD_C) / (HOT_C - MILD_C)).clip(-2, 2).fillna(0)
+            base[f"{who}_heat_x_{d}"] = heat_delta * heat
     return base
 
 

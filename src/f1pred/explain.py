@@ -79,6 +79,13 @@ FEATURE_LABELS: dict[str, str] = {
     "drv_wet_x_d1": "Driver's rain record × rain forecast",
     "team_wet_x_d2": "Team's rain record × rain forecast",
     "team_wet_x_d1": "Team's rain record × rain forecast",
+    "track_speed_idx": "How fast the track is",
+    "drv_speed_x": "Driver's record on tracks this fast (or this slow)",
+    "team_speed_x": "Car's record on tracks this fast (or this slow)",
+    "drv_heat_x_d2": "Driver's record in this heat (forecast)",
+    "drv_heat_x_d1": "Driver's record in this heat (forecast)",
+    "team_heat_x_d2": "Car's record in this heat (forecast)",
+    "team_heat_x_d1": "Car's record in this heat (forecast)",
 }
 
 

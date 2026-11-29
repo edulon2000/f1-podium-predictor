@@ -3,9 +3,12 @@
     uv run python scripts/run_evaluation.py
 
 Compares, for each stage (before / after qualifying):
-- feature sets: "base" (Phase 2) vs "plus" (+ weather forecast, rain/street records, Elo);
+- feature sets: "base" (Phase 2) vs "plus" (+ weather forecast, rain/street records, Elo) vs
+  "cond" (plus + track speed and heat records);
 - models: logistic regression, LightGBM classifiers, LightGBM learning-to-rank;
-- era weight for the current rules era (1 vs 3).
+- era weight for the current rules era (1 vs 3);
+- then, for the chosen config, the weight of a blend with the calibrated baseline
+  (P(win | grid) after qualifying, P(win | standings) before), also picked on 2023–24.
 
 Selection uses only 2023–24 (log-loss of the winner). The holdout is looked at afterwards.
 Writes reports/evaluation.json, reports/EVALUATION.md, configs/model_t1.json / model_t2.json.
@@ -31,12 +34,14 @@ from f1pred.evaluate import (
 )
 from f1pred.features import (
     T1_FEATURES,
+    T1_FEATURES_COND,
     T1_FEATURES_PLUS,
     T2_FEATURES,
+    T2_FEATURES_COND,
     T2_FEATURES_PLUS,
     build_features,
 )
-from f1pred.model import ModelSpec
+from f1pred.model import ModelSpec, pool, race_keys
 
 TUNE = (2023, 2024)
 HOLDOUT = {"holdout 2025–26": (2025, 2026), "2026 only": (2026, 2026)}
@@ -50,9 +55,12 @@ PARAMS = {
     ],
 }
 FEATURES = {
-    "t1": {"base": T1_FEATURES, "plus": T1_FEATURES_PLUS},
-    "t2": {"base": T2_FEATURES, "plus": T2_FEATURES_PLUS},
+    "t1": {"base": T1_FEATURES, "plus": T1_FEATURES_PLUS, "cond": T1_FEATURES_COND},
+    "t2": {"base": T2_FEATURES, "plus": T2_FEATURES_PLUS, "cond": T2_FEATURES_COND},
 }
+BLEND_COL = {"t1": "ds_pos", "t2": "grid_f"}
+BLEND_BASELINE = {"t1": "B2p P(win | standings)", "t2": "B1p P(win | grid)"}
+BLEND_WEIGHTS = [round(0.1 * i, 1) for i in range(10)]
 BASELINES = {
     "t1": {"B2 leader wins": leader_wins, "B2p P(win | standings)": empirical_by("ds_pos")},
     "t2": {"B1 pole wins": pole_wins, "B1p P(win | grid)": empirical_by("grid_f")},
@@ -74,18 +82,41 @@ def run(frame, predictor, window, every=1):
 
 
 def describe(spec: ModelSpec) -> dict:
-    return {
+    out = {
         "kind": spec.kind,
         "feature_set": spec.feature_set,
         "params": spec.params,
         "same_era_weight": spec.same_era_weight,
     }
+    if spec.blend_weight:
+        out["blend"] = {"col": spec.blend_col, "weight": spec.blend_weight}
+    return out
+
+
+def tune_blend(frame, spec: ModelSpec, stage: str) -> tuple[float, list[dict]]:
+    """Blend weight with the calibrated baseline, chosen on the tuning seasons by log-loss.
+
+    Pooling is applied to walk-forward predictions, exactly as ModelSpec.predict does it."""
+    races = races_between(frame, *TUNE)
+    pm = walk_forward(frame, spec.as_predictor(), races, retrain_every=2)
+    pb = walk_forward(frame, BASELINES[stage][BLEND_BASELINE[stage]], races)
+    assert (pm[["season", "round", "driver_id"]].to_numpy()
+            == pb[["season", "round", "driver_id"]].to_numpy()).all()
+    rows = []
+    for w in BLEND_WEIGHTS:
+        mixed = pm.copy()
+        mixed[["p_win", "p_podium"]] = pool(pm, pb, w, race_keys(pm)).to_numpy()
+        m = metrics(mixed)
+        rows.append({"stage": stage, "weight": w,
+                     **{k: round(float(v), 4) for k, v in m.items() if k in KEEP}})
+    best = min(rows, key=lambda r: r["logloss_win"])["weight"]
+    return best, rows
 
 
 def main() -> None:
     t0 = time.time()
     frame = build_features(load_tables())
-    report: dict = {"tuning": [], "holdout": [], "chosen": {}}
+    report: dict = {"tuning": [], "holdout": [], "chosen": {}, "blend": []}
 
     for stage, sets in FEATURES.items():
         results: list[tuple[float, ModelSpec, dict]] = []
@@ -105,19 +136,30 @@ def main() -> None:
             report["tuning"].append({"stage": stage, "kind": name, **run(frame, pred, TUNE)})
 
         results.sort(key=lambda x: x[0])
-        chosen = results[0][1]
+        model_only = results[0][1]
+        w, rows = tune_blend(frame, model_only, stage)
+        report["blend"] += rows
+        print(f"[{time.time() - t0:5.0f}s] blend {stage}: weight {w}", flush=True)
+        chosen = ModelSpec(model_only.kind, model_only.features, model_only.same_era_weight,
+                           model_only.params, model_only.feature_set,
+                           blend_col=BLEND_COL[stage] if w else None, blend_weight=w)
         report["chosen"][stage] = describe(chosen)
         Path("configs").mkdir(exist_ok=True)
         Path(f"configs/model_{stage}.json").write_text(
             json.dumps(describe(chosen), indent=2), encoding="utf-8"
         )
-        # Holdout: the chosen config, the best "base" config (Phase 2 equivalent) and baselines.
         best_base = next(s for _, s, _ in results if s.feature_set == "base")
-        contenders = {"chosen": chosen, "best base": best_base}
+        best_plus = next(s for _, s, _ in results if s.feature_set == "plus")
+        # Holdout: the chosen config, the same model without the blend, the best "plus" and the
+        # best "base" configs (earlier phases), and the baselines.
+        contenders = {"chosen": chosen}
+        if chosen.blend_weight:
+            contenders["model only"] = model_only
+        for role, spec in (("best plus", best_plus), ("best base", best_base)):
+            if spec is not model_only:
+                contenders[role] = spec
         for label, window in HOLDOUT.items():
             for role, spec in contenders.items():
-                if role == "best base" and spec is chosen:
-                    continue
                 report["holdout"].append(
                     {
                         "stage": stage,
@@ -160,7 +202,10 @@ def write_markdown(report: dict) -> None:
         "likely. `podium_hit`: share of the podium in our predicted top 3. `logloss_win`: "
         "−log P(actual winner), lower is better.",
         "- Feature sets: `base` = Phase 2; `plus` = + weather forecast, rain/street records, "
-        "racecraft, Elo ratings.",
+        "racecraft, Elo ratings; `cond` = plus + track speed and heat records.",
+        "- Blend: the chosen model pooled with the calibrated baseline (P(win | grid) after "
+        "qualifying, P(win | standings) before); weight picked on the tuning seasons, "
+        "0 = model only.",
         "",
     ]
     for stage, title in (("t1", "Before qualifying (T1)"), ("t2", "After qualifying (T2)")):
@@ -172,6 +217,17 @@ def write_markdown(report: dict) -> None:
                 f"### {window}",
                 "",
                 sub[[c for c in cols if c in sub]].to_markdown(index=False, floatfmt=".3f"),
+                "",
+            ]
+        bl = pd.DataFrame(report.get("blend", []))
+        if len(bl):
+            lines += [
+                "<details><summary>Blend weight (2023–24)</summary>",
+                "",
+                bl[bl.stage == stage].drop(columns="stage").to_markdown(index=False,
+                                                                         floatfmt=".3f"),
+                "",
+                "</details>",
                 "",
             ]
         sub = tu[tu.stage == stage].sort_values("logloss_win")
