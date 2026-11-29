@@ -17,6 +17,13 @@ features: base < plus < cond; then logreg < lgbm < rank; then lower log-loss). W
 season, smaller differences are mostly luck, and the simpler model is the safer bet.
 The holdout is looked at afterwards (it was seen in earlier phases, so it is no longer a blind
 test; noted in the report).
+
+After qualifying (T2) the config is not a single model: it is the equal-weight average of the
+rule's pick and the two tree models of earlier phases (ENSEMBLE below). No single model won
+every era — the logistic regression is best in 2019–21, the trees in 2023–26 — and the average
+was close to the best in each. This was decided after seeing per-season results of an earlier
+run (including the holdout), so it is a judgement call, not a blind pick; the report says so and
+shows the per-season table.
 Writes reports/evaluation.json, reports/EVALUATION.md, configs/model_t1.json / model_t2.json.
 """
 
@@ -47,7 +54,7 @@ from f1pred.features import (
     T2_FEATURES_PLUS,
     build_features,
 )
-from f1pred.model import ModelSpec, pool, race_keys
+from f1pred.model import Ensemble, ModelSpec, pool, race_keys
 
 TUNE = (2019, 2024)
 EVERY = 3  # refit every 3 races while tuning (still trained on earlier races only)
@@ -59,6 +66,11 @@ PARAMS = {
     "lgbm": [{"n_estimators": 200, "num_leaves": 7, "min_child_samples": 60}],
     "rank": [{"n_estimators": 200, "num_leaves": 7, "min_child_samples": 40}],
 }
+# T2: members averaged with the rule's pick (kind, feature set, params, era weight)
+ENSEMBLE = {"t2": [
+    ("lgbm", "base", {"n_estimators": 200, "num_leaves": 7, "min_child_samples": 60}, 3.0),
+    ("rank", "cond", {"n_estimators": 200, "num_leaves": 7, "min_child_samples": 40}, 1.0),
+]}
 SIMPLER = {"base": 0, "plus": 1, "cond": 2}
 KIND_ORDER = {"logreg": 0, "lgbm": 1, "rank": 2}
 FEATURES = {
@@ -84,10 +96,20 @@ KEEP = [
 ]
 
 
-def run(frame, predictor, window, every=1, races=None):
+def run(frame, predictor, window, every=1, races=None, keep=None):
     races = races if races is not None else races_between(frame, *window)
-    m = metrics(walk_forward(frame, predictor, races, retrain_every=every))
+    preds = walk_forward(frame, predictor, races, retrain_every=every)
+    if keep is not None:
+        keep.append(preds)
+    m = metrics(preds)
     return {k: round(float(v), 4) for k, v in m.items() if k in KEEP}
+
+
+def by_season(stage: str, role: str, spec, preds: list) -> list[dict]:
+    p = pd.concat(preds, ignore_index=True)
+    return [{"stage": stage, "role": role, "model": spec.kind, "season": int(season),
+             **{k: round(float(v), 4) for k, v in metrics(g).items() if k in KEEP}}
+            for season, g in p.groupby("season")]
 
 
 def pick(results: list) -> ModelSpec:
@@ -104,7 +126,9 @@ def wet_races(frame, window) -> list[tuple[int, int]]:
     return [r for r in races_between(frame, *window) if r in keys]
 
 
-def describe(spec: ModelSpec) -> dict:
+def describe(spec) -> dict:
+    if isinstance(spec, Ensemble):
+        return {"kind": "ensemble", "ensemble": [describe(m) for m in spec.members]}
     out = {
         "kind": spec.kind,
         "feature_set": spec.feature_set,
@@ -139,7 +163,7 @@ def tune_blend(frame, spec: ModelSpec, stage: str) -> tuple[float, list[dict]]:
 def main() -> None:
     t0 = time.time()
     frame = build_features(load_tables())
-    report: dict = {"tuning": [], "holdout": [], "chosen": {}, "blend": []}
+    report: dict = {"tuning": [], "holdout": [], "chosen": {}, "blend": [], "by_season": []}
 
     for stage, sets in FEATURES.items():
         results: list[tuple[float, ModelSpec, dict]] = []
@@ -165,9 +189,19 @@ def main() -> None:
         w, rows = tune_blend(frame, model_only, stage)
         report["blend"] += rows
         print(f"[{time.time() - t0:5.0f}s] blend {stage}: weight {w}", flush=True)
-        chosen = ModelSpec(model_only.kind, model_only.features, model_only.same_era_weight,
-                           model_only.params, model_only.feature_set,
-                           blend_col=BLEND_COL[stage] if w else None, blend_weight=w)
+        rule = ModelSpec(model_only.kind, model_only.features, model_only.same_era_weight,
+                         model_only.params, model_only.feature_set,
+                         blend_col=BLEND_COL[stage] if w else None, blend_weight=w)
+        chosen, members = rule, []
+        if stage in ENSEMBLE:
+            members = [next(s for _, s, _ in results
+                            if (s.kind, s.feature_set, s.params, s.same_era_weight) == m)
+                       for m in ENSEMBLE[stage]]
+            chosen = Ensemble([rule, *members])
+            m = run(frame, chosen.as_predictor(), TUNE, every=EVERY)
+            report["tuning"].append({"stage": stage, **describe(chosen), **m})
+            print(f"[{time.time() - t0:5.0f}s] tune {stage} ensemble: ll={m['logloss_win']:.3f}",
+                  flush=True)
         report["chosen"][stage] = describe(chosen)
         Path("configs").mkdir(exist_ok=True)
         Path(f"configs/model_{stage}.json").write_text(
@@ -179,15 +213,28 @@ def main() -> None:
         # Holdout: the chosen config, the same model without the blend, the best "plus" and the
         # best "base" configs (earlier phases), and the baselines.
         contenders = {"chosen": chosen}
-        if chosen.blend_weight:
+        if chosen is not rule:
+            contenders["rule pick"] = rule
+        if rule.blend_weight:
             contenders["model only"] = model_only
+        for spec in members:
+            contenders[f"ensemble member {spec.kind}"] = spec
         for role, spec in (("lowest log-loss", lowest), ("best plus", best_plus),
                            ("best base", best_base)):
-            if all(spec is not c for c in [model_only, *contenders.values()]):
+            if all(spec is not c for c in [model_only, *members, *contenders.values()]):
                 contenders[role] = spec
         windows = {label: (window, None) for label, window in HOLDOUT.items()}
         wet = wet_races(frame, (2025, 2026))
         windows[f"wet races 2025–26 ({len(wet)})"] = ((2025, 2026), wet)
+        # per-season record of the chosen config and its parts (tuning + holdout seasons)
+        if members:
+            for role, spec in (("chosen", chosen), ("rule pick", rule),
+                               *((f"ensemble member {s.kind}", s) for s in members)):
+                kept: list = []
+                run(frame, spec.as_predictor(), TUNE, every=EVERY, keep=kept)
+                run(frame, spec.as_predictor(), (2025, 2026), keep=kept)
+                report["by_season"] += by_season(stage, role, spec, kept)
+            print(f"[{time.time() - t0:5.0f}s] by season {stage} done", flush=True)
         for label, (window, races) in windows.items():
             for role, spec in contenders.items():
                 report["holdout"].append(
@@ -236,6 +283,10 @@ def write_markdown(report: dict) -> None:
         "- Blend: the chosen model pooled with the calibrated baseline (P(win | grid) after "
         "qualifying, P(win | standings) before); weight picked on the tuning seasons, "
         "0 = model only.",
+        "- After qualifying the chosen config is an equal-weight ensemble: the rule's pick "
+        "(`rule pick`) averaged with the two tree models of earlier phases "
+        "(`ensemble member ...`). Chosen after seeing per-season results that include the "
+        "holdout, so the holdout numbers for it are optimistic.",
         "",
     ]
     for stage, title in (("t1", "Before qualifying (T1)"), ("t2", "After qualifying (T2)")):
@@ -258,6 +309,18 @@ def write_markdown(report: dict) -> None:
                                                                          floatfmt=".3f"),
                 "",
                 "</details>",
+                "",
+            ]
+        bs = pd.DataFrame(report.get("by_season", []))
+        if len(bs) and (bs.stage == stage).any():
+            piv = bs[bs.stage == stage].pivot_table(index="season", columns="role",
+                                                     values="logloss_win")
+            lines += [
+                "### Log-loss of the winner by season (chosen config and its parts)",
+                "",
+                f"Refit every {EVERY} races on {TUNE[0]}–{TUNE[1]}, every race on 2025–26.",
+                "",
+                piv.to_markdown(floatfmt=".3f"),
                 "",
             ]
         sub = tu[tu.stage == stage].sort_values("logloss_win")

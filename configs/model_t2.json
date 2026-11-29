@@ -1,10 +1,37 @@
 {
-  "kind": "rank",
-  "feature_set": "cond",
-  "params": {
-    "n_estimators": 200,
-    "num_leaves": 7,
-    "min_child_samples": 40
-  },
-  "same_era_weight": 1.0
+  "kind": "ensemble",
+  "ensemble": [
+    {
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "blend": {
+        "col": "grid_f",
+        "weight": 0.1
+      }
+    },
+    {
+      "kind": "lgbm",
+      "feature_set": "base",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 3.0
+    },
+    {
+      "kind": "rank",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
+      },
+      "same_era_weight": 1.0
+    }
+  ]
 }

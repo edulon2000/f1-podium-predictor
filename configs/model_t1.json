@@ -1,12 +1,8 @@
 {
   "kind": "logreg",
-  "feature_set": "cond",
+  "feature_set": "base",
   "params": {
     "C": 0.03
   },
-  "same_era_weight": 1.0,
-  "blend": {
-    "col": "ds_pos",
-    "weight": 0.1
-  }
+  "same_era_weight": 1.0
 }
