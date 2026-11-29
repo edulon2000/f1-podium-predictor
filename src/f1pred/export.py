@@ -239,10 +239,15 @@ def export_details(t: dict, frame: pd.DataFrame, season: int, pred_dir: Path
                 "favourite_reasons": top_reasons(contrib.loc[fav]),
                 "winner_reasons": None if wi is None or wi == fav else top_reasons(contrib.loc[wi]),
             }
+            published = stage in live
+            if published:  # the season table shows the odds published before the race
+                for col in ("p_win", "p_podium"):
+                    odds = {p["driver_id"]: p[col] for p in live[stage]["predictions"]}
+                    pp[col] = pp["driver_id"].map(odds).fillna(0.0)
+                fav = int(pp["p_win"].idxmax())
             winner = pp[pp.win == 1]
-            if stage in live:  # published before the race: scored in the live record instead
-                continue
             summary[stage].append({
+                "published": published,
                 "season": season, "round": int(rnd),
                 "predicted": pp.loc[fav, "driver_id"], "p_predicted": _num(pp.loc[fav, "p_win"]),
                 "actual": None if winner.empty else winner.driver_id.iloc[0],

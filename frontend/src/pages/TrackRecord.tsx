@@ -83,9 +83,11 @@ function Backtest({ drivers, races }: { drivers: Drivers; races: Race[] }) {
   return (
     <Load value={bt}>
       {(data) => {
-        const all = data[stage] ?? []
+        const season = data[stage] ?? []
+        // The stats measure the replay only; published races are scored in the live record.
+        const all = season.filter((r) => !r.published)
         const q = query.trim().toLowerCase()
-        const rows = all.filter(
+        const rows = season.filter(
           (r) => !q || [names[r.round], full(drivers, r.predicted), full(drivers, r.actual)].some((v) => v?.toLowerCase().includes(q)),
         )
         const hits = all.filter((r) => r.predicted === r.actual).length
@@ -144,7 +146,14 @@ function Backtest({ drivers, races }: { drivers: Drivers; races: Race[] }) {
                         className="group cursor-pointer border-b border-rule transition-colors duration-[320ms] ease-[cubic-bezier(.22,1,.36,1)] hover:bg-sun focus-visible:bg-sun"
                       >
                         <td className="py-2 font-mono text-sm tabular text-earth">{r.round}</td>
-                        <td className="narrow py-2 text-2xl font-extrabold uppercase sm:text-3xl">{names[r.round] ?? `Round ${r.round}`}</td>
+                        <td className="narrow py-2 text-2xl font-extrabold uppercase sm:text-3xl">
+                          {names[r.round] ?? `Round ${r.round}`}
+                          {r.published && (
+                            <span className="ml-2 inline-block rounded-full bg-night px-2 py-0.5 align-middle font-mono text-[0.62rem] font-normal tracking-[0.06em] text-sun">
+                              <Tip text="Predicted and published before the race, then scored after it. Not a replay.">Published</Tip>
+                            </span>
+                          )}
+                        </td>
                         <td className="py-2">
                           <span className="inline-flex items-center gap-2">
                             <span className="font-semibold">{fam(drivers, r.predicted)}</span>
@@ -195,7 +204,7 @@ export default function TrackRecord() {
         <p className="mb-6 max-w-2xl text-sm text-earth">
           <Tip text={EXPLAIN.backtest}>These were not published in advance.</Tip> Each race was re-run with a model trained
           only on the races before it, so no result leaks into its own forecast. The live predictions above are the ones that
-          count.
+          count: races marked Published show those, and the totals count the replay only.
         </p>
         <Load value={drivers}>{(d) => <Load value={races}>{(rs) => <Backtest drivers={d} races={rs} />}</Load>}</Load>
       </section>

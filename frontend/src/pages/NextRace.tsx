@@ -21,7 +21,7 @@ function preferredStage(stages: Stage[]): Stage | null {
 
 function ReplayStats() {
   const bt = useApi<{ t2?: BacktestRow[] }>('/backtest/2026')
-  const rows = bt.state === 'ready' ? (bt.data.t2 ?? []) : []
+  const rows = bt.state === 'ready' ? (bt.data.t2 ?? []).filter((r) => !r.published) : []
   const stats: [string, string][] = rows.length
     ? [
         [String(rows.length), '2026 races replayed'],

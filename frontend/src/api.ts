@@ -68,6 +68,8 @@ export interface ScoreRow {
 }
 
 export interface BacktestRow {
+  /** True when this row is the prediction published before the race, not a replay. */
+  published?: boolean
   season: number
   round: number
   predicted: string
