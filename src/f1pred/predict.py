@@ -44,8 +44,10 @@ def load_spec(stage: str, config_dir: Path) -> ModelSpec:
         log.warning("%s not found — using default spec %s (run scripts/run_evaluation.py)",
                     path, DEFAULT_SPEC)
     fset = cfg.get("feature_set", "base")
+    blend = cfg.get("blend") or {}
     return ModelSpec(cfg["kind"], STAGE_FEATURES[(stage, fset)], cfg["same_era_weight"],
-                     cfg["params"], feature_set=fset)
+                     cfg["params"], feature_set=fset, blend_col=blend.get("col"),
+                     blend_weight=float(blend.get("weight", 0.0)))
 
 
 def predict_race(t: dict, season: int, rnd: int, stage: str, spec: ModelSpec,
@@ -88,7 +90,9 @@ def predict_race(t: dict, season: int, rnd: int, stage: str, spec: ModelSpec,
         "race_start_utc": str(race["race_start_utc"]), "stage": stage,
         "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
         "model": {"kind": spec.kind, "params": spec.params,
-                  "same_era_weight": spec.same_era_weight},
+                  "same_era_weight": spec.same_era_weight,
+                  **({"blend": {"col": spec.blend_col, "weight": spec.blend_weight}}
+                     if spec.blend_weight else {})},
         "train_races": int(train["race_idx"].nunique()),
         "train_until": f"{int(train.season.iloc[-1])} R{int(train['round'].iloc[-1])}",
         "warnings": warnings,

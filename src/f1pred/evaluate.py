@@ -14,6 +14,8 @@ from collections.abc import Callable
 import numpy as np
 import pandas as pd
 
+from f1pred.model import empirical_predict, empirical_rates
+
 Predictor = Callable[[pd.DataFrame, pd.DataFrame], pd.DataFrame]
 EPS = 1e-3
 
@@ -102,16 +104,7 @@ def empirical_by(col: str, cap: int = 20, alpha: float = 1.0) -> Predictor:
     Gives the baselines a meaningful log-loss (a 0/1 prediction has infinite log-loss).
     """
     def predict(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
-        k_tr = train[col].clip(upper=cap).fillna(cap).round()
-        k_te = test[col].clip(upper=cap).fillna(cap).round()
-        n = k_tr.value_counts()
-        w = train.groupby(k_tr)["win"].sum()
-        p = train.groupby(k_tr)["podium"].sum()
-        base_w, base_p = train["win"].mean(), train["podium"].mean()
-        rate_w = (w + alpha * base_w) / (n + alpha)
-        rate_p = (p + alpha * base_p) / (n + alpha)
-        return pd.DataFrame({"p_win": k_te.map(rate_w).fillna(base_w).to_numpy(),
-                             "p_podium": k_te.map(rate_p).fillna(base_p).to_numpy()})
+        return empirical_predict(empirical_rates(train, col, cap, alpha), test)
     return predict
 
 

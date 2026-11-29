@@ -7,6 +7,11 @@
   the training races, and podium probabilities come from the same scores via Plackett–Luce
   sampling — so win and podium chances are always consistent with each other.
 
+Blend: optionally, the model's probabilities are pooled with a simple, calibrated baseline —
+P(win | grid slot) after qualifying, P(win | championship position) before — learned on the same
+training races: p ∝ p_model^(1−w) · p_baseline^w inside each race (log-linear pooling). The
+weight w is chosen on the tuning seasons (scripts/run_evaluation.py); w = 0 is the plain model.
+
 Era weighting: rows from the same regulation era as the race being predicted get weight
 `same_era_weight`; older eras get 1. On 2023–24 this means "2022+ rows count more", the closest
 analogue to "2026 rows count more" that can actually be validated before 2026.
@@ -45,6 +50,45 @@ def relevance(finish: pd.Series) -> np.ndarray:
     return np.select([f == 1, f == 2, f == 3], [3, 2, 1], 0)
 
 
+def empirical_rates(train: pd.DataFrame, col: str, cap: int = 20, alpha: float = 1.0) -> dict:
+    """P(win | col = k) and P(podium | col = k) from the training rows, smoothed toward the
+    overall rate by `alpha` pseudo-rows (col capped at `cap`; missing = `cap`)."""
+    k = train[col].clip(upper=cap).fillna(cap).round()
+    n = k.value_counts()
+    base_w, base_p = float(train["win"].mean()), float(train["podium"].mean())
+    rate_w = (train.groupby(k)["win"].sum() + alpha * base_w) / (n + alpha)
+    rate_p = (train.groupby(k)["podium"].sum() + alpha * base_p) / (n + alpha)
+    return {"col": col, "cap": cap, "win": rate_w, "podium": rate_p,
+            "base_w": base_w, "base_p": base_p}
+
+
+def empirical_predict(rates: dict, test: pd.DataFrame) -> pd.DataFrame:
+    k = test[rates["col"]].clip(upper=rates["cap"]).fillna(rates["cap"]).round()
+    return pd.DataFrame({"p_win": k.map(rates["win"]).fillna(rates["base_w"]).to_numpy(),
+                         "p_podium": k.map(rates["podium"]).fillna(rates["base_p"]).to_numpy()})
+
+
+def _per_race(p: np.ndarray, keys: np.ndarray, total: float) -> np.ndarray:
+    p = np.clip(p, 1e-6, None)
+    sums = pd.Series(p).groupby(keys).transform("sum").to_numpy()
+    return np.clip(p / sums * total, None, 1 - 1e-6)
+
+
+def pool(model: pd.DataFrame, base: pd.DataFrame, w: float, keys: np.ndarray) -> pd.DataFrame:
+    """Log-linear pooling inside each race: p ∝ p_model^(1−w) · p_base^w (win sums to 1,
+    podium to 3). Both inputs are normalised per race first."""
+    out = {}
+    for col, total in (("p_win", 1.0), ("p_podium", 3.0)):
+        pm = _per_race(model[col].to_numpy(dtype=float), keys, total)
+        pb = _per_race(base[col].to_numpy(dtype=float), keys, total)
+        out[col] = _per_race(np.exp((1 - w) * np.log(pm) + w * np.log(pb)), keys, total)
+    return pd.DataFrame(out)
+
+
+def race_keys(df: pd.DataFrame) -> np.ndarray:
+    return df[RACE].astype(str).agg("-".join, axis=1).to_numpy()
+
+
 def _softmax(x: np.ndarray) -> np.ndarray:
     z = np.exp(x - x.max())
     return z / z.sum()
@@ -80,6 +124,8 @@ class ModelSpec:
     same_era_weight: float = 1.0
     params: dict = field(default_factory=dict)
     feature_set: str = "base"
+    blend_col: str | None = None  # "grid_f" (after qualifying) / "ds_pos" (before)
+    blend_weight: float = 0.0
 
     def make(self):
         if self.kind == "logreg":
@@ -95,6 +141,12 @@ class ModelSpec:
         raise ValueError(self.kind)
 
     def fit(self, train: pd.DataFrame, target_season: int) -> dict:
+        fitted = self._fit_model(train, target_season)
+        if self.blend_col and self.blend_weight > 0:
+            fitted["base"] = empirical_rates(train, self.blend_col)
+        return fitted
+
+    def _fit_model(self, train: pd.DataFrame, target_season: int) -> dict:
         w = era_weights(train, target_season, self.same_era_weight)
         if self.kind == "rank":
             train = train.assign(_w=w).sort_values(["race_idx", "driver_id"])
@@ -117,13 +169,20 @@ class ModelSpec:
         return fitted
 
     def predict(self, fitted: dict, test: pd.DataFrame) -> pd.DataFrame:
+        out = self._predict_model(fitted, test)
+        if "base" in fitted:
+            out = pool(out, empirical_predict(fitted["base"], test), self.blend_weight,
+                       race_keys(test))
+        return out
+
+    def _predict_model(self, fitted: dict, test: pd.DataFrame) -> pd.DataFrame:
         X = test[self.features].astype(float)
         if self.kind == "rank":
             scores = fitted["win"].predict(X) / fitted["temperature"]
             p_win = np.zeros(len(test))
             p_pod = np.zeros(len(test))
             rng = np.random.default_rng(0)
-            keys = test[RACE].astype(str).agg("-".join, axis=1).to_numpy()
+            keys = race_keys(test)
             for k in np.unique(keys):
                 idx = np.flatnonzero(keys == k)
                 p_win[idx] = _softmax(scores[idx])
