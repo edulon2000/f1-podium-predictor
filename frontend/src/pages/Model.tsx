@@ -8,6 +8,7 @@ const MODEL_LABEL: Record<string, string> = {
   logreg: 'Logistic regression',
   lgbm: 'Gradient boosting (LightGBM)',
   rank: 'Ranking model (LightGBM)',
+  ensemble: 'Average of three models',
   'B1 pole wins': 'Pole-sitter wins',
   'B1p P(win | grid)': 'Pole-sitter, calibrated by grid slot',
   'B2 leader wins': 'Championship leader wins',
@@ -16,7 +17,10 @@ const MODEL_LABEL: Record<string, string> = {
 const label = (m: string) => MODEL_LABEL[m] ?? m
 const ROLE_SUFFIX: Record<string, string> = {
   chosen: 'current',
-  'model only': 'current, without the grid/standings blend',
+  'rule pick': 'best single model',
+  'model only': 'best single model, without the grid blend',
+  'ensemble member lgbm': 'part of the average (first version)',
+  'ensemble member rank': 'part of the average (previous version)',
   'best plus': 'previous version',
   'best base': 'first version',
 }
@@ -90,10 +94,11 @@ function Results({ rows, stage }: { rows: EvalRow[]; stage: Stage }) {
 
 const STEPS = [
   ['Data', 'Every race since 2014 from Jolpica-F1 (results, grid, qualifying, standings), practice laps, tyres and the starting grid from OpenF1 since 2023, and race weather from Open-Meteo (measured since 2014, forecasts since 2024).'],
-  ['Features', 'Championship position, recent form of driver and team, qualifying pace, reliability, history at the track, the rain and temperature forecast, each driver’s and team’s record in the rain, in the heat, on street circuits and on fast or slow tracks, rating systems like those used in chess and, after qualifying, the grid. Before qualifying, the result is lightly blended with the win rate by championship position. Anything that depends on a race result only enters the following races.'],
+  ['Features', 'Championship position, recent form of driver and team, qualifying pace, reliability, history at the track, the rain and temperature forecast, each driver’s and team’s record in the rain, in the heat, on street circuits and on fast or slow tracks, rating systems like those used in chess and, after qualifying, the grid. Anything that depends on a race result only enters the following races.'],
+  ['Models', 'Before qualifying: a logistic regression. After qualifying: the plain average of three models — a logistic regression lightly blended with the win rate by grid slot, a gradient-boosting classifier and a ranking model — because each did best in a different era and the average stayed close to the best in all of them.'],
   ['Leakage tests', "Automated tests scramble a race's result and check its own features don't move, and that features built before a race match those built after it."],
-  ['Validation', 'Walk-forward: each race is predicted by a model trained only on earlier races. Settings were chosen on 2023–24, then checked once on 2025–26.'],
-  ['2026 weighting', 'The 2026 cars follow new rules, so how much races from the current rules era weigh in training is tuned. On the 2023–24 tuning races the current models did best with equal weights, so older races count as much as recent ones.'],
+  ['Validation', 'Walk-forward: each race is predicted by a model trained only on earlier races. Settings were chosen on 2019–24, picking the simplest model within one standard error of the best, then checked on 2025–26.'],
+  ['2026 weighting', 'The 2026 cars follow new rules, so how much races from the current rules era weigh in training is tuned. On the 2019–24 tuning races the chosen models did best with equal weights; the gradient-boosting model in the average gives the current era three times the weight.'],
   ['Publishing', 'Predictions are generated and committed to the public repository before the start, then scored against the result.'],
 ]
 

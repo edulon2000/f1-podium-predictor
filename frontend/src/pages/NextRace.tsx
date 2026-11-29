@@ -136,7 +136,7 @@ export default function NextRace() {
                     <>
                       <PredictionTable prediction={p} />
                       <p className="mt-4 font-mono text-[0.68rem] text-earth">
-                        Model: {p.model.kind} · trained on {p.train_races} races up to {p.train_until}. Win
+                        Model: {p.model.kind === 'ensemble' ? 'average of three models' : p.model.kind} · trained on {p.train_races} races up to {p.train_until}. Win
                         probabilities add up to 100% per race; podium probabilities to 300%.
                       </p>
                       {p.warnings.map((w) => (

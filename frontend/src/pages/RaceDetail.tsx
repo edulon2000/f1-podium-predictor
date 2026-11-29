@@ -238,13 +238,20 @@ function Reasons({ detail, stage }: { detail: Detail; stage: Stage }) {
   const all = [...s.favourite_reasons, ...(s.winner_reasons ?? [])]
   const scale = Math.max(...all.map((r) => Math.abs(r.effect)), 0.01)
   return (
-    <div className="grid gap-10 md:grid-cols-2">
+    <div className="space-y-4">
+      {s.model.kind === 'ensemble' && (
+        <p className="text-sm text-earth">
+          The prediction is the average of three models; these reasons come from one of them, the logistic regression, which is the easiest to read.
+        </p>
+      )}
+      <div className="grid gap-10 md:grid-cols-2">
       <ReasonBars title={`Why the model backed ${surname(fav?.name, fav?.family_name)}`} reasons={s.favourite_reasons} scale={scale} />
       {s.winner_reasons && winner ? (
         <ReasonBars title={`What it saw in the winner, ${surname(winner.name, winner.family_name)}`} reasons={s.winner_reasons} scale={scale} />
       ) : (
         <Notice>The favourite won, so the reasons on the left are also the winner’s.</Notice>
       )}
+      </div>
     </div>
   )
 }
