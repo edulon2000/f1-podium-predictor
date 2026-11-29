@@ -146,15 +146,22 @@ def ingest(api: OpenF1, years: list[int], races: pd.DataFrame, results: pd.DataF
                 grid += got
             elif sess.session_name == "Race":
                 w = api.get("weather", max_age=a, session_key=key)
-                if w:
+                share = wet_tyre_share(tag(api.get("stints", max_age=a, session_key=key), sess))
+                if w or share is not None:
                     wd = pd.DataFrame(w)
+
+                    def col(c: str, wd=wd) -> pd.Series:
+                        return pd.to_numeric(wd[c], errors="coerce") if c in wd else pd.Series(
+                            dtype=float)
+
                     weather.append({
                         "season": season, "round": rnd,
-                        "air_temp_mean": wd["air_temperature"].mean(),
-                        "track_temp_mean": wd["track_temperature"].mean(),
-                        "humidity_mean": wd["humidity"].mean(),
-                        "wind_speed_mean": wd["wind_speed"].mean(),
-                        "rainfall_any": bool((wd["rainfall"].fillna(0) > 0).any()),
+                        "air_temp_mean": col("air_temperature").mean(),
+                        "track_temp_mean": col("track_temperature").mean(),
+                        "humidity_mean": col("humidity").mean(),
+                        "wind_speed_mean": col("wind_speed").mean(),
+                        "rainfall_any": bool((col("rainfall").fillna(0) > 0).any()),
+                        "wet_tyre_share": share,
                     })
 
     tables = {
@@ -169,6 +176,35 @@ def ingest(api: OpenF1, years: list[int], races: pd.DataFrame, results: pd.DataF
         "of1_weather": pd.DataFrame(weather),
     }
     return tables, gaps
+
+
+WET_COMPOUNDS = {"INTERMEDIATE", "WET"}
+
+
+def wet_tyre_share(stints: list[dict]) -> float | None:
+    """Share of the race laps driven on intermediate or wet tyres (None without stint data).
+
+    This is what "a wet race" means for the drivers; the rain sensor fires on a few drops that
+    never get the field off slicks."""
+    laps = wet = 0
+    for s in stints:
+        start, end = s.get("lap_start"), s.get("lap_end")
+        if start is None or end is None:
+            continue
+        n = max(int(end) - int(start) + 1, 0)
+        laps += n
+        if s.get("compound") in WET_COMPOUNDS:
+            wet += n
+    return wet / laps if laps else None
+
+
+def keep_other_seasons(new: pd.DataFrame, old: pd.DataFrame | None,
+                       years: list[int]) -> pd.DataFrame:
+    """A run over some seasons replaces only those seasons in an existing table."""
+    if old is None or "season" not in old.columns or not len(old):
+        return new
+    kept = old[~old["season"].isin(years)]
+    return pd.concat([kept, new], ignore_index=True) if len(new) else kept.reset_index(drop=True)
 
 
 def clean_stints(stints: list[dict], laps: list[dict], season: int, rnd: int,
@@ -248,8 +284,11 @@ def main(argv: list[str] | None = None) -> int:
     except (ApiError, SchemaError) as exc:
         log.error("OpenF1 ingestion aborted — no Parquet files were changed: %s", exc)
         return 1
+    years = list(range(args.first, args.last + 1))
     for name, df in tables.items():
         path = proc / f"{name}.parquet"
+        df = keep_other_seasons(df, pd.read_parquet(path) if path.exists() else None, years)
+        tables[name] = df
         tmp = path.with_suffix(".parquet.tmp")
         df.to_parquet(tmp, index=False)
         os.replace(tmp, path)

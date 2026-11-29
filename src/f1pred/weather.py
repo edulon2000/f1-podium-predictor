@@ -23,6 +23,7 @@ import os
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from f1pred.http import ApiError, CachedClient, DiskCache, RateLimiter
@@ -125,7 +126,6 @@ def build_weather(
     client: CachedClient,
     races: pd.DataFrame,
     circuits: pd.DataFrame,
-    of1_weather: pd.DataFrame | None,
     now: pd.Timestamp,
 ) -> pd.DataFrame:
     c = circuits.set_index("circuit_id")
@@ -144,19 +144,28 @@ def build_weather(
                 **race_weather(client, lat, lon, start, int(r.season), now),
             }
         )
-    df = pd.DataFrame(rows)
-    # OpenF1's in-session rain sensor (2023+) is the better "did it rain" signal when present
-    if of1_weather is not None and len(of1_weather):
-        df = df.merge(
-            of1_weather[["season", "round", "rainfall_any"]], on=["season", "round"], how="left"
-        )
-    else:
-        df["rainfall_any"] = pd.NA
-    df["wet_race"] = df["rainfall_any"].astype("boolean").fillna(False) | (
-        df["actual_rain_mm"].fillna(0) >= 0.5
-    )
-    df.loc[df["actual_rain_mm"].isna() & df["rainfall_any"].isna(), "wet_race"] = pd.NA
-    return df.drop(columns=["rainfall_any"])
+    return pd.DataFrame(rows)
+
+
+WET_TYRE_SHARE = 0.10  # >= 10% of the race laps on intermediates/wets
+WET_ARCHIVE_MM = 0.5  # fallback without tyre data: rain measured over the race window
+
+
+def label_wet(weather: pd.DataFrame, of1_weather: pd.DataFrame | None) -> pd.Series:
+    """Was the race wet? One definition, applied when the tables are loaded (never stored), so
+    it cannot depend on which ingestion ran last.
+
+    2023+: the share of race laps on intermediate or wet tyres (OpenF1 stints) — what the
+    drivers actually raced on. Earlier races, or no stint data: Open-Meteo's measured rain.
+    """
+    share = pd.Series(np.nan, index=weather.index)
+    if of1_weather is not None and "wet_tyre_share" in of1_weather:
+        key = pd.MultiIndex.from_frame(weather[["season", "round"]])
+        s = of1_weather.set_index(["season", "round"])["wet_tyre_share"]
+        share = pd.Series(s.reindex(key).to_numpy(dtype=float), index=weather.index)
+    rain = pd.to_numeric(weather.get("actual_rain_mm"), errors="coerce")
+    wet = (share >= WET_TYRE_SHARE).where(share.notna(), rain >= WET_ARCHIVE_MM)
+    return wet.where(share.notna() | rain.notna()).astype("boolean")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -170,11 +179,8 @@ def main(argv: list[str] | None = None) -> int:
     proc = args.data_dir / "processed"
     races = pd.read_parquet(proc / "races.parquet")
     circuits = pd.read_parquet(proc / "circuits.parquet")
-    of1 = (
-        pd.read_parquet(proc / "of1_weather.parquet")
-        if (proc / "of1_weather.parquet").exists()
-        else None
-    )
+    of1_path = proc / "of1_weather.parquet"
+    of1 = pd.read_parquet(of1_path) if of1_path.exists() else None
     client = CachedClient(
         cache=DiskCache(args.data_dir / "raw" / "open-meteo", base_url="https://"),
         limiter=RateLimiter(
@@ -186,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
         max_retries=4,
     )
     try:
-        df = build_weather(client, races, circuits, of1, pd.Timestamp.now(tz="UTC"))
+        df = build_weather(client, races, circuits, pd.Timestamp.now(tz="UTC"))
     except ApiError as exc:
         log.error("Weather ingestion aborted — nothing written: %s", exc)
         return 1
@@ -197,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     log.info(
         "weather: %s races, %s wet, %s with archived forecasts; requests %s network / %s cached",
         len(df),
-        int(df["wet_race"].fillna(False).sum()),
+        int(label_wet(df, of1).fillna(False).sum()),
         int(df["fc_d1_rain_mm"].notna().sum()) if "fc_d1_rain_mm" in df else 0,
         client.network_requests,
         client.cache_hits,

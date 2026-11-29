@@ -123,7 +123,7 @@ same tags as `driver_standings`.
 | of1_laps | 100,349 | driver × practice lap | PRE-QUALI | FP1–FP3 only; pit-out laps flagged |
 | of1_stints | 18,265 | driver × practice stint | PRE-QUALI | compound, lap range, tyre age (see gap 12) |
 | of1_grid | 1,835 | driver × race | **PRE-RACE** | official starting grid, published right after qualifying — used when Jolpica's `grid` is still null |
-| of1_weather | 90 | race | POST-RACE | actual race weather (a forecast would be needed to use it as a feature) |
+| of1_weather | 91 | race | POST-RACE | actual race weather + `wet_tyre_share` (share of race laps on intermediates/wets, from the race stints); a forecast would be needed to use it as a feature |
 
 ## Weather table (`f1pred-ingest-weather`, Open-Meteo)
 
@@ -132,7 +132,7 @@ One row per race (season, round), over the race window at the circuit (start hou
 | Column | Source | Tag | Notes |
 |---|---|---|---|
 | actual_rain_mm, actual_temp_c, actual_wind_kmh | archive API (reanalysis), 2014+ | **POST-RACE** | What happened. Used only to label past races as wet/dry and learn each driver's rain record |
-| wet_race | actual_rain_mm ≥ 0.5 mm, or OpenF1's in-session rain sensor (2023+) | POST-RACE | 48 wet races 2014–2026 |
+| wet_race | 2023+: ≥ 10% of race laps on intermediates/wets (OpenF1 stints); earlier: actual_rain_mm ≥ 0.5 mm. Computed when the tables are loaded (`weather.label_wet`), never stored, so it can't depend on ingestion order. The rain sensor is not used: it fires on drizzle that never takes the field off slicks. Known limit: OpenF1 shows Spa 2025 on intermediates for 1 lap only. | POST-RACE | 34 wet races 2014–2026 |
 | fc_d2_rain_mm, fc_d2_temp_c | previous-runs API, **2024+** | PRE-QUALI | Forecast as it stood 2 days before → "before qualifying" features |
 | fc_d1_rain_mm, fc_d1_temp_c | previous-runs API, **2024+** | PRE-RACE | Forecast 1 day before → "after qualifying" features |
 | fc_live_rain_mm, fc_live_rain_prob, fc_live_temp_c | forecast API | PRE-QUALI | Only for races within 15 days (used for live predictions) |

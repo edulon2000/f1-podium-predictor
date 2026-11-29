@@ -1,6 +1,12 @@
 import pandas as pd
 
-from f1pred.openf1 import driver_map, ingest, map_meetings
+from f1pred.openf1 import (
+    driver_map,
+    ingest,
+    keep_other_seasons,
+    map_meetings,
+    wet_tyre_share,
+)
 
 NOW = pd.Timestamp("2026-11-09", tz="UTC")
 
@@ -43,6 +49,11 @@ class FakeOpenF1:
         if endpoint == "laps":
             return [{"driver_number": 1, "lap_number": 1, "lap_duration": 72.1},
                     {"driver_number": 44, "lap_number": 1, "lap_duration": 75.0}]
+        if endpoint == "stints" and params.get("session_key") == 12:  # the race
+            return [{"driver_number": 1, "stint_number": 1, "compound": "INTERMEDIATE",
+                     "lap_start": 1, "lap_end": 5},
+                    {"driver_number": 1, "stint_number": 2, "compound": "MEDIUM",
+                     "lap_start": 6, "lap_end": 20}]
         if endpoint == "stints":
             return [{"driver_number": 3, "stint_number": 1, "compound": "SOFT"}]
         if endpoint == "starting_grid":
@@ -109,3 +120,27 @@ def test_clean_stints_drops_support_series_and_ambiguous_cars():
     out = clean_stints(stints, laps, 2025, 11, "Practice 3", gaps)
     assert [(s["driver_number"], s["stint_number"]) for s in out] == [(1, 1), (1, 2)]
     assert gaps[0]["dropped_rows"] == 1 and gaps[0]["ambiguous_cars"] == [4]
+
+
+def test_race_weather_carries_the_wet_tyre_share():
+    api = FakeOpenF1()
+    tables, _ = ingest(api, [2026], RACES, RESULTS, DRIVERS, NOW, ttl=3600)
+    assert ("stints", 12) in {(e, p.get("session_key")) for e, p, _ in api.calls}
+    assert tables["of1_weather"].iloc[0]["wet_tyre_share"] == 5 / 20
+
+
+def test_wet_tyre_share_counts_laps_on_intermediates_and_wets():
+    stints = [{"compound": "INTERMEDIATE", "lap_start": 1, "lap_end": 10},
+              {"compound": "SOFT", "lap_start": 11, "lap_end": 40},
+              {"compound": "WET", "lap_start": 1, "lap_end": 5},
+              {"compound": "HARD", "lap_start": 6, "lap_end": None}]  # no end: ignored
+    assert wet_tyre_share(stints) == 15 / 45
+    assert wet_tyre_share([]) is None
+
+
+def test_partial_season_run_keeps_the_other_seasons():
+    old = pd.DataFrame({"season": [2023, 2024, 2026], "x": [1, 2, 3]})
+    new = pd.DataFrame({"season": [2026], "x": [9]})
+    out = keep_other_seasons(new, old, [2026])
+    assert sorted(zip(out.season, out.x, strict=True)) == [(2023, 1), (2024, 2), (2026, 9)]
+    assert keep_other_seasons(new, None, [2026]).equals(new)
