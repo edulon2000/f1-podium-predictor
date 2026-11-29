@@ -8,13 +8,14 @@
         "C": 0.03
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.587,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.3357,
-      "brier_win": 0.549,
-      "logloss_podium": 0.2789,
-      "races": 46.0
+      "winner_acc": 0.5469,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4489,
+      "brier_win": 0.6282,
+      "logloss_podium": 0.2535,
+      "races": 128.0,
+      "logloss_win_se": 0.1048
     },
     {
       "stage": "t1",
@@ -24,13 +25,48 @@
         "C": 0.03
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5362,
-      "logloss_win": 1.3571,
-      "brier_win": 0.5515,
-      "logloss_podium": 0.2858,
-      "races": 46.0
+      "winner_acc": 0.5156,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5938,
+      "logloss_win": 1.4622,
+      "brier_win": 0.6326,
+      "logloss_podium": 0.2565,
+      "races": 128.0,
+      "logloss_win_se": 0.1118
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5156,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5938,
+      "logloss_win": 1.4566,
+      "brier_win": 0.6337,
+      "logloss_podium": 0.2573,
+      "races": 128.0,
+      "logloss_win_se": 0.1108
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.4922,
+      "winner_top3": 0.7891,
+      "podium_hit": 0.5911,
+      "logloss_win": 1.4803,
+      "brier_win": 0.6402,
+      "logloss_podium": 0.2596,
+      "races": 128.0,
+      "logloss_win_se": 0.1171
     },
     {
       "stage": "t1",
@@ -42,13 +78,14 @@
         "min_child_samples": 60
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.587,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.4855,
-      "logloss_win": 1.4062,
-      "brier_win": 0.5869,
-      "logloss_podium": 0.2854,
-      "races": 46.0
+      "winner_acc": 0.5,
+      "winner_top3": 0.8125,
+      "podium_hit": 0.5677,
+      "logloss_win": 1.5531,
+      "brier_win": 0.6778,
+      "logloss_podium": 0.2604,
+      "races": 128.0,
+      "logloss_win_se": 0.1153
     },
     {
       "stage": "t1",
@@ -60,13 +97,14 @@
         "min_child_samples": 60
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.4855,
-      "logloss_win": 1.4193,
-      "brier_win": 0.5818,
-      "logloss_podium": 0.2982,
-      "races": 46.0
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8125,
+      "podium_hit": 0.5677,
+      "logloss_win": 1.5386,
+      "brier_win": 0.6669,
+      "logloss_podium": 0.2638,
+      "races": 128.0,
+      "logloss_win_se": 0.1232
     },
     {
       "stage": "t1",
@@ -78,13 +116,14 @@
         "min_child_samples": 40
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5,
-      "logloss_win": 1.4508,
-      "brier_win": 0.6034,
-      "logloss_podium": 0.3455,
-      "races": 46.0
+      "winner_acc": 0.4844,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5833,
+      "logloss_win": 1.6872,
+      "brier_win": 0.74,
+      "logloss_podium": 0.3548,
+      "races": 128.0,
+      "logloss_win_se": 0.1496
     },
     {
       "stage": "t1",
@@ -96,137 +135,192 @@
         "min_child_samples": 40
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.5217,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.471,
-      "logloss_win": 1.3967,
-      "brier_win": 0.5846,
-      "logloss_podium": 0.3453,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "rank",
-      "feature_set": "base",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.587,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.4928,
-      "logloss_win": 1.6638,
-      "brier_win": 0.6256,
-      "logloss_podium": 0.4967,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "rank",
-      "feature_set": "base",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5,
-      "logloss_win": 1.8039,
-      "brier_win": 0.6583,
-      "logloss_podium": 0.495,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "logreg",
-      "feature_set": "plus",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5362,
-      "logloss_win": 1.3285,
-      "brier_win": 0.5513,
-      "logloss_podium": 0.2792,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "logreg",
-      "feature_set": "plus",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.3517,
-      "brier_win": 0.5536,
-      "logloss_podium": 0.286,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "lgbm",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7174,
-      "podium_hit": 0.4783,
-      "logloss_win": 1.4283,
-      "brier_win": 0.5917,
-      "logloss_podium": 0.2795,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "lgbm",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.5435,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.471,
-      "logloss_win": 1.4287,
-      "brier_win": 0.5852,
-      "logloss_podium": 0.2938,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "rank",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.4817,
-      "brier_win": 0.6082,
+      "winner_acc": 0.4688,
+      "winner_top3": 0.8281,
+      "podium_hit": 0.5703,
+      "logloss_win": 1.6772,
+      "brier_win": 0.7406,
       "logloss_podium": 0.3598,
-      "races": 46.0
+      "races": 128.0,
+      "logloss_win_se": 0.151
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5312,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6016,
+      "logloss_win": 1.4572,
+      "brier_win": 0.6284,
+      "logloss_podium": 0.2549,
+      "races": 128.0,
+      "logloss_win_se": 0.1123
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5234,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4786,
+      "brier_win": 0.6314,
+      "logloss_podium": 0.2584,
+      "races": 128.0,
+      "logloss_win_se": 0.1208
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5391,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4789,
+      "brier_win": 0.6328,
+      "logloss_podium": 0.2591,
+      "races": 128.0,
+      "logloss_win_se": 0.1214
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5078,
+      "winner_top3": 0.7891,
+      "podium_hit": 0.5911,
+      "logloss_win": 1.5084,
+      "brier_win": 0.6364,
+      "logloss_podium": 0.2618,
+      "races": 128.0,
+      "logloss_win_se": 0.128
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5312,
+      "winner_top3": 0.8203,
+      "podium_hit": 0.6016,
+      "logloss_win": 1.4703,
+      "brier_win": 0.6312,
+      "logloss_podium": 0.255,
+      "races": 128.0,
+      "logloss_win_se": 0.113
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4875,
+      "brier_win": 0.6337,
+      "logloss_podium": 0.2585,
+      "races": 128.0,
+      "logloss_win_se": 0.1206
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5391,
+      "winner_top3": 0.8203,
+      "podium_hit": 0.6016,
+      "logloss_win": 1.475,
+      "brier_win": 0.6325,
+      "logloss_podium": 0.2551,
+      "races": 128.0,
+      "logloss_win_se": 0.1131
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8125,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4896,
+      "brier_win": 0.6343,
+      "logloss_podium": 0.2585,
+      "races": 128.0,
+      "logloss_win_se": 0.1205
+    },
+    {
+      "stage": "t1",
+      "kind": "lgbm",
+      "feature_set": "plus",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5312,
+      "winner_top3": 0.7891,
+      "podium_hit": 0.5729,
+      "logloss_win": 1.5414,
+      "brier_win": 0.6689,
+      "logloss_podium": 0.261,
+      "races": 128.0,
+      "logloss_win_se": 0.1149
+    },
+    {
+      "stage": "t1",
+      "kind": "lgbm",
+      "feature_set": "plus",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5234,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5417,
+      "logloss_win": 1.5418,
+      "brier_win": 0.6682,
+      "logloss_podium": 0.2647,
+      "races": 128.0,
+      "logloss_win_se": 0.124
     },
     {
       "stage": "t1",
@@ -237,143 +331,20 @@
         "num_leaves": 7,
         "min_child_samples": 40
       },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.5217,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.471,
-      "logloss_win": 1.4497,
-      "brier_win": 0.6015,
-      "logloss_podium": 0.3527,
-      "races": 46.0
+      "same_era_weight": 1.0,
+      "winner_acc": 0.4766,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5729,
+      "logloss_win": 1.703,
+      "brier_win": 0.7366,
+      "logloss_podium": 0.371,
+      "races": 128.0,
+      "logloss_win_se": 0.1574
     },
     {
       "stage": "t1",
       "kind": "rank",
       "feature_set": "plus",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.5145,
-      "logloss_win": 1.8776,
-      "brier_win": 0.6789,
-      "logloss_podium": 0.5119,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "rank",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.529,
-      "logloss_win": 1.7576,
-      "brier_win": 0.6674,
-      "logloss_podium": 0.4909,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "logreg",
-      "feature_set": "cond",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5435,
-      "logloss_win": 1.3223,
-      "brier_win": 0.5517,
-      "logloss_podium": 0.2832,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "logreg",
-      "feature_set": "cond",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.529,
-      "logloss_win": 1.3542,
-      "brier_win": 0.5558,
-      "logloss_podium": 0.2904,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "lgbm",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5072,
-      "logloss_win": 1.4127,
-      "brier_win": 0.5935,
-      "logloss_podium": 0.2858,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "lgbm",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.587,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5,
-      "logloss_win": 1.4098,
-      "brier_win": 0.5842,
-      "logloss_podium": 0.2936,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "rank",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.4424,
-      "brier_win": 0.606,
-      "logloss_podium": 0.3575,
-      "races": 46.0
-    },
-    {
-      "stage": "t1",
-      "kind": "rank",
-      "feature_set": "cond",
       "params": {
         "n_estimators": 200,
         "num_leaves": 7,
@@ -381,72 +352,253 @@
       },
       "same_era_weight": 3.0,
       "winner_acc": 0.5,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.4783,
-      "logloss_win": 1.4708,
-      "brier_win": 0.6177,
-      "logloss_podium": 0.361,
-      "races": 46.0
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5573,
+      "logloss_win": 1.6929,
+      "brier_win": 0.7268,
+      "logloss_podium": 0.378,
+      "races": 128.0,
+      "logloss_win_se": 0.1602
     },
     {
       "stage": "t1",
-      "kind": "rank",
+      "kind": "logreg",
       "feature_set": "cond",
       "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
+        "C": 0.03
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.5652,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.4783,
-      "logloss_win": 2.0992,
-      "brier_win": 0.7202,
-      "logloss_podium": 0.5406,
-      "races": 46.0
+      "winner_acc": 0.5312,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6042,
+      "logloss_win": 1.453,
+      "brier_win": 0.6268,
+      "logloss_podium": 0.2558,
+      "races": 128.0,
+      "logloss_win_se": 0.112
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5078,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6016,
+      "logloss_win": 1.4776,
+      "brier_win": 0.63,
+      "logloss_podium": 0.2595,
+      "races": 128.0,
+      "logloss_win_se": 0.1206
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5391,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.6068,
+      "logloss_win": 1.4743,
+      "brier_win": 0.6299,
+      "logloss_podium": 0.2601,
+      "races": 128.0,
+      "logloss_win_se": 0.121
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5391,
+      "winner_top3": 0.7891,
+      "podium_hit": 0.599,
+      "logloss_win": 1.5088,
+      "brier_win": 0.6353,
+      "logloss_podium": 0.2641,
+      "races": 128.0,
+      "logloss_win_se": 0.1275
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5312,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6068,
+      "logloss_win": 1.4661,
+      "brier_win": 0.6296,
+      "logloss_podium": 0.256,
+      "races": 128.0,
+      "logloss_win_se": 0.1125
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6016,
+      "logloss_win": 1.486,
+      "brier_win": 0.6325,
+      "logloss_podium": 0.2596,
+      "races": 128.0,
+      "logloss_win_se": 0.12
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5312,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6068,
+      "logloss_win": 1.4707,
+      "brier_win": 0.6309,
+      "logloss_podium": 0.256,
+      "races": 128.0,
+      "logloss_win_se": 0.1126
+    },
+    {
+      "stage": "t1",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.6016,
+      "logloss_win": 1.4888,
+      "brier_win": 0.6333,
+      "logloss_podium": 0.2596,
+      "races": 128.0,
+      "logloss_win_se": 0.1201
+    },
+    {
+      "stage": "t1",
+      "kind": "lgbm",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.4922,
+      "winner_top3": 0.7891,
+      "podium_hit": 0.5859,
+      "logloss_win": 1.5545,
+      "brier_win": 0.6757,
+      "logloss_podium": 0.2624,
+      "races": 128.0,
+      "logloss_win_se": 0.1156
+    },
+    {
+      "stage": "t1",
+      "kind": "lgbm",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5078,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5755,
+      "logloss_win": 1.5705,
+      "brier_win": 0.68,
+      "logloss_podium": 0.2653,
+      "races": 128.0,
+      "logloss_win_se": 0.1254
     },
     {
       "stage": "t1",
       "kind": "rank",
       "feature_set": "cond",
       "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.4922,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5729,
+      "logloss_win": 1.7476,
+      "brier_win": 0.7438,
+      "logloss_podium": 0.3823,
+      "races": 128.0,
+      "logloss_win_se": 0.1622
+    },
+    {
+      "stage": "t1",
+      "kind": "rank",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.587,
-      "winner_top3": 0.7174,
-      "podium_hit": 0.4783,
-      "logloss_win": 2.0607,
-      "brier_win": 0.7128,
-      "logloss_podium": 0.5139,
-      "races": 46.0
+      "winner_acc": 0.4609,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5651,
+      "logloss_win": 1.8028,
+      "brier_win": 0.7573,
+      "logloss_podium": 0.3878,
+      "races": 128.0,
+      "logloss_win_se": 0.1711
     },
     {
       "stage": "t1",
       "kind": "B2 leader wins",
-      "winner_acc": 0.5652,
-      "winner_top3": 0.5652,
-      "podium_hit": 0.4928,
-      "logloss_win": 3.0034,
-      "brier_win": 0.8695,
-      "logloss_podium": 1.0536,
-      "races": 46.0
+      "winner_acc": 0.4844,
+      "winner_top3": 0.5,
+      "podium_hit": 0.5312,
+      "logloss_win": 3.5618,
+      "brier_win": 1.0312,
+      "logloss_podium": 0.9728,
+      "races": 128.0,
+      "logloss_win_se": 0.3063
     },
     {
       "stage": "t1",
       "kind": "B2p P(win | standings)",
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.5507,
-      "logloss_win": 1.5645,
-      "brier_win": 0.6645,
-      "logloss_podium": 0.2936,
-      "races": 46.0
+      "winner_acc": 0.4766,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5833,
+      "logloss_win": 1.7055,
+      "brier_win": 0.7076,
+      "logloss_podium": 0.2752,
+      "races": 128.0,
+      "logloss_win_se": 0.1294
     },
     {
       "stage": "t2",
@@ -456,65 +608,103 @@
         "C": 0.03
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6087,
-      "logloss_win": 1.1185,
-      "brier_win": 0.4672,
-      "logloss_podium": 0.2415,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "logreg",
-      "feature_set": "base",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.5942,
-      "logloss_win": 1.1647,
-      "brier_win": 0.4679,
-      "logloss_podium": 0.2457,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "lgbm",
-      "feature_set": "base",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.0931,
-      "brier_win": 0.4943,
-      "logloss_podium": 0.2274,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "lgbm",
-      "feature_set": "base",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.8913,
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8828,
       "podium_hit": 0.6667,
-      "logloss_win": 1.0671,
-      "brier_win": 0.4752,
-      "logloss_podium": 0.2348,
-      "races": 46.0
+      "logloss_win": 1.2522,
+      "brier_win": 0.5727,
+      "logloss_podium": 0.226,
+      "races": 128.0,
+      "logloss_win_se": 0.0976
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6641,
+      "logloss_win": 1.2804,
+      "brier_win": 0.5787,
+      "logloss_podium": 0.2286,
+      "races": 128.0,
+      "logloss_win_se": 0.109
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8906,
+      "podium_hit": 0.6615,
+      "logloss_win": 1.2677,
+      "brier_win": 0.5794,
+      "logloss_podium": 0.23,
+      "races": 128.0,
+      "logloss_win_se": 0.1055
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5703,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6641,
+      "logloss_win": 1.303,
+      "brier_win": 0.5884,
+      "logloss_podium": 0.2366,
+      "races": 128.0,
+      "logloss_win_se": 0.1157
+    },
+    {
+      "stage": "t2",
+      "kind": "lgbm",
+      "feature_set": "base",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5234,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6797,
+      "logloss_win": 1.3049,
+      "brier_win": 0.6059,
+      "logloss_podium": 0.2214,
+      "races": 128.0,
+      "logloss_win_se": 0.1102
+    },
+    {
+      "stage": "t2",
+      "kind": "lgbm",
+      "feature_set": "base",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5234,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6771,
+      "logloss_win": 1.3147,
+      "brier_win": 0.6059,
+      "logloss_podium": 0.2231,
+      "races": 128.0,
+      "logloss_win_se": 0.1184
     },
     {
       "stage": "t2",
@@ -526,13 +716,14 @@
         "min_child_samples": 40
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6377,
-      "logloss_win": 1.1441,
-      "brier_win": 0.5145,
-      "logloss_podium": 0.2679,
-      "races": 46.0
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8672,
+      "podium_hit": 0.6771,
+      "logloss_win": 1.45,
+      "brier_win": 0.6816,
+      "logloss_podium": 0.3012,
+      "races": 128.0,
+      "logloss_win_se": 0.142
     },
     {
       "stage": "t2",
@@ -544,51 +735,14 @@
         "min_child_samples": 40
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6232,
-      "logloss_win": 1.1042,
-      "brier_win": 0.4805,
-      "logloss_podium": 0.2576,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "base",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6159,
-      "logloss_win": 1.5442,
-      "brier_win": 0.5606,
-      "logloss_podium": 0.4113,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "base",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6304,
-      "logloss_win": 1.4497,
-      "brier_win": 0.5429,
-      "logloss_podium": 0.3598,
-      "races": 46.0
+      "winner_acc": 0.5312,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.4561,
+      "brier_win": 0.6744,
+      "logloss_podium": 0.3059,
+      "races": 128.0,
+      "logloss_win_se": 0.1465
     },
     {
       "stage": "t2",
@@ -598,13 +752,14 @@
         "C": 0.03
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6087,
-      "logloss_win": 1.1255,
-      "brier_win": 0.4765,
-      "logloss_podium": 0.2428,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6693,
+      "logloss_win": 1.265,
+      "brier_win": 0.578,
+      "logloss_podium": 0.2293,
+      "races": 128.0,
+      "logloss_win_se": 0.103
     },
     {
       "stage": "t2",
@@ -614,173 +769,355 @@
         "C": 0.03
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6014,
-      "logloss_win": 1.1678,
-      "brier_win": 0.4755,
-      "logloss_podium": 0.2543,
-      "races": 46.0
+      "winner_acc": 0.5781,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6589,
+      "logloss_win": 1.3032,
+      "brier_win": 0.586,
+      "logloss_podium": 0.236,
+      "races": 128.0,
+      "logloss_win_se": 0.1157
     },
     {
       "stage": "t2",
-      "kind": "lgbm",
+      "kind": "logreg",
       "feature_set": "plus",
       "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
+        "C": 0.1
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.1079,
-      "brier_win": 0.512,
-      "logloss_podium": 0.2245,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "lgbm",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 60
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6304,
-      "logloss_win": 1.1206,
-      "brier_win": 0.5037,
+      "winner_acc": 0.5625,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6641,
+      "logloss_win": 1.2985,
+      "brier_win": 0.5894,
       "logloss_podium": 0.2344,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.9348,
-      "podium_hit": 0.6304,
-      "logloss_win": 1.0859,
-      "brier_win": 0.4924,
-      "logloss_podium": 0.2643,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.913,
-      "podium_hit": 0.6232,
-      "logloss_win": 1.138,
-      "brier_win": 0.5136,
-      "logloss_podium": 0.2585,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.9348,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.5616,
-      "brier_win": 0.5707,
-      "logloss_podium": 0.421,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "plus",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.913,
-      "podium_hit": 0.6232,
-      "logloss_win": 1.6182,
-      "brier_win": 0.6122,
-      "logloss_podium": 0.3899,
-      "races": 46.0
+      "races": 128.0,
+      "logloss_win_se": 0.1131
     },
     {
       "stage": "t2",
       "kind": "logreg",
-      "feature_set": "cond",
+      "feature_set": "plus",
       "params": {
-        "C": 0.03
+        "C": 0.1
       },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6087,
-      "logloss_win": 1.1161,
-      "brier_win": 0.4811,
-      "logloss_podium": 0.2419,
-      "races": 46.0
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8594,
+      "podium_hit": 0.6562,
+      "logloss_win": 1.3518,
+      "brier_win": 0.602,
+      "logloss_podium": 0.2426,
+      "races": 128.0,
+      "logloss_win_se": 0.1249
     },
     {
       "stage": "t2",
       "kind": "logreg",
-      "feature_set": "cond",
+      "feature_set": "plus",
       "params": {
-        "C": 0.03
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5547,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6693,
+      "logloss_win": 1.2857,
+      "brier_win": 0.5869,
+      "logloss_podium": 0.2296,
+      "races": 128.0,
+      "logloss_win_se": 0.1038
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6014,
-      "logloss_win": 1.1668,
-      "brier_win": 0.4839,
-      "logloss_podium": 0.2508,
-      "races": 46.0
+      "winner_acc": 0.5547,
+      "winner_top3": 0.8594,
+      "podium_hit": 0.6562,
+      "logloss_win": 1.321,
+      "brier_win": 0.5953,
+      "logloss_podium": 0.2361,
+      "races": 128.0,
+      "logloss_win_se": 0.1154
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5469,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6693,
+      "logloss_win": 1.2942,
+      "brier_win": 0.5916,
+      "logloss_podium": 0.2298,
+      "races": 128.0,
+      "logloss_win_se": 0.104
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5547,
+      "winner_top3": 0.8594,
+      "podium_hit": 0.6562,
+      "logloss_win": 1.3266,
+      "brier_win": 0.5985,
+      "logloss_podium": 0.2361,
+      "races": 128.0,
+      "logloss_win_se": 0.1156
     },
     {
       "stage": "t2",
       "kind": "lgbm",
-      "feature_set": "cond",
+      "feature_set": "plus",
       "params": {
         "n_estimators": 200,
         "num_leaves": 7,
         "min_child_samples": 60
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.913,
+      "winner_acc": 0.5234,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6797,
+      "logloss_win": 1.2982,
+      "brier_win": 0.6065,
+      "logloss_podium": 0.2206,
+      "races": 128.0,
+      "logloss_win_se": 0.1086
+    },
+    {
+      "stage": "t2",
+      "kind": "lgbm",
+      "feature_set": "plus",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6615,
+      "logloss_win": 1.3066,
+      "brier_win": 0.6088,
+      "logloss_podium": 0.2244,
+      "races": 128.0,
+      "logloss_win_se": 0.1159
+    },
+    {
+      "stage": "t2",
+      "kind": "rank",
+      "feature_set": "plus",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5078,
+      "winner_top3": 0.9062,
+      "podium_hit": 0.6719,
+      "logloss_win": 1.425,
+      "brier_win": 0.668,
+      "logloss_podium": 0.3014,
+      "races": 128.0,
+      "logloss_win_se": 0.1435
+    },
+    {
+      "stage": "t2",
+      "kind": "rank",
+      "feature_set": "plus",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5312,
+      "winner_top3": 0.9141,
+      "podium_hit": 0.6693,
+      "logloss_win": 1.4041,
+      "brier_win": 0.6546,
+      "logloss_podium": 0.3,
+      "races": 128.0,
+      "logloss_win_se": 0.1463
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8906,
       "podium_hit": 0.6667,
-      "logloss_win": 1.0781,
-      "brier_win": 0.5051,
-      "logloss_podium": 0.2256,
-      "races": 46.0
+      "logloss_win": 1.254,
+      "brier_win": 0.5756,
+      "logloss_podium": 0.227,
+      "races": 128.0,
+      "logloss_win_se": 0.1011
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5703,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6589,
+      "logloss_win": 1.2928,
+      "brier_win": 0.5831,
+      "logloss_podium": 0.2332,
+      "races": 128.0,
+      "logloss_win_se": 0.1137
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5703,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6693,
+      "logloss_win": 1.2848,
+      "brier_win": 0.5862,
+      "logloss_podium": 0.2321,
+      "races": 128.0,
+      "logloss_win_se": 0.1108
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.1
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8672,
+      "podium_hit": 0.6615,
+      "logloss_win": 1.3393,
+      "brier_win": 0.5987,
+      "logloss_podium": 0.2411,
+      "races": 128.0,
+      "logloss_win_se": 0.1229
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8906,
+      "podium_hit": 0.6641,
+      "logloss_win": 1.2742,
+      "brier_win": 0.5842,
+      "logloss_podium": 0.2283,
+      "races": 128.0,
+      "logloss_win_se": 0.1019
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 3.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5391,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6562,
+      "logloss_win": 1.3082,
+      "brier_win": 0.592,
+      "logloss_podium": 0.2333,
+      "races": 128.0,
+      "logloss_win_se": 0.1131
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5547,
+      "winner_top3": 0.8906,
+      "podium_hit": 0.6641,
+      "logloss_win": 1.2812,
+      "brier_win": 0.5885,
+      "logloss_podium": 0.2284,
+      "races": 128.0,
+      "logloss_win_se": 0.1019
+    },
+    {
+      "stage": "t2",
+      "kind": "logreg",
+      "feature_set": "cond",
+      "params": {
+        "C": 0.03,
+        "wet_boost": 10.0
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.5391,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6562,
+      "logloss_win": 1.3135,
+      "brier_win": 0.5948,
+      "logloss_podium": 0.2334,
+      "races": 128.0,
+      "logloss_win_se": 0.1132
+    },
+    {
+      "stage": "t2",
+      "kind": "lgbm",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5781,
+      "winner_top3": 0.9219,
+      "podium_hit": 0.6823,
+      "logloss_win": 1.2803,
+      "brier_win": 0.6035,
+      "logloss_podium": 0.2196,
+      "races": 128.0,
+      "logloss_win_se": 0.1074
     },
     {
       "stage": "t2",
@@ -792,13 +1129,14 @@
         "min_child_samples": 60
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.9348,
-      "podium_hit": 0.6594,
-      "logloss_win": 1.1059,
-      "brier_win": 0.5101,
-      "logloss_podium": 0.2324,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8984,
+      "podium_hit": 0.6719,
+      "logloss_win": 1.2945,
+      "brier_win": 0.6037,
+      "logloss_podium": 0.2231,
+      "races": 128.0,
+      "logloss_win_se": 0.1163
     },
     {
       "stage": "t2",
@@ -810,13 +1148,14 @@
         "min_child_samples": 40
       },
       "same_era_weight": 1.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.9348,
-      "podium_hit": 0.6594,
-      "logloss_win": 1.0568,
-      "brier_win": 0.4782,
-      "logloss_podium": 0.2622,
-      "races": 46.0
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8984,
+      "podium_hit": 0.6823,
+      "logloss_win": 1.3928,
+      "brier_win": 0.6563,
+      "logloss_podium": 0.3004,
+      "races": 128.0,
+      "logloss_win_se": 0.1414
     },
     {
       "stage": "t2",
@@ -828,73 +1167,84 @@
         "min_child_samples": 40
       },
       "same_era_weight": 3.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8696,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.0923,
-      "brier_win": 0.4929,
-      "logloss_podium": 0.2521,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6522,
-      "winner_top3": 0.913,
-      "podium_hit": 0.6377,
-      "logloss_win": 1.6259,
-      "brier_win": 0.5988,
-      "logloss_podium": 0.4007,
-      "races": 46.0
-    },
-    {
-      "stage": "t2",
-      "kind": "rank",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 400,
-        "num_leaves": 15,
-        "min_child_samples": 30,
-        "learning_rate": 0.02
-      },
-      "same_era_weight": 3.0,
-      "winner_acc": 0.6304,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6377,
-      "logloss_win": 1.5573,
-      "brier_win": 0.5858,
-      "logloss_podium": 0.3995,
-      "races": 46.0
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8984,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.4674,
+      "brier_win": 0.6655,
+      "logloss_podium": 0.311,
+      "races": 128.0,
+      "logloss_win_se": 0.1533
     },
     {
       "stage": "t2",
       "kind": "B1 pole wins",
-      "winner_acc": 0.5435,
-      "winner_top3": 0.5435,
-      "podium_hit": 0.6522,
-      "logloss_win": 3.1536,
-      "brier_win": 0.913,
-      "logloss_podium": 0.7225,
-      "races": 46.0
+      "winner_acc": 0.5,
+      "winner_top3": 0.5078,
+      "podium_hit": 0.6797,
+      "logloss_win": 3.4539,
+      "brier_win": 1.0,
+      "logloss_podium": 0.665,
+      "races": 128.0,
+      "logloss_win_se": 0.3065
     },
     {
       "stage": "t2",
       "kind": "B1p P(win | grid)",
-      "winner_acc": 0.5435,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.5577,
-      "brier_win": 0.6511,
-      "logloss_podium": 0.2505,
-      "races": 46.0
+      "winner_acc": 0.5,
+      "winner_top3": 0.8516,
+      "podium_hit": 0.6797,
+      "logloss_win": 1.589,
+      "brier_win": 0.6837,
+      "logloss_podium": 0.2419,
+      "races": 128.0,
+      "logloss_win_se": 0.1265
+    },
+    {
+      "stage": "t2",
+      "kind": "ensemble",
+      "ensemble": [
+        {
+          "kind": "logreg",
+          "feature_set": "base",
+          "params": {
+            "C": 0.03
+          },
+          "same_era_weight": 1.0,
+          "blend": {
+            "col": "grid_f",
+            "weight": 0.1
+          }
+        },
+        {
+          "kind": "lgbm",
+          "feature_set": "base",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 60
+          },
+          "same_era_weight": 3.0
+        },
+        {
+          "kind": "rank",
+          "feature_set": "cond",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 40
+          },
+          "same_era_weight": 1.0
+        }
+      ],
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8672,
+      "podium_hit": 0.6719,
+      "logloss_win": 1.2629,
+      "brier_win": 0.5937,
+      "logloss_podium": 0.2204,
+      "races": 128.0,
+      "logloss_win_se": 0.1105
     }
   ],
   "holdout": [
@@ -904,41 +1254,19 @@
       "role": "chosen",
       "model": "logreg",
       "kind": "logreg",
-      "feature_set": "cond",
+      "feature_set": "base",
       "params": {
         "C": 0.03
       },
       "same_era_weight": 1.0,
-      "blend": {
-        "col": "ds_pos",
-        "weight": 0.1
-      },
-      "winner_acc": 0.1778,
-      "winner_top3": 0.7556,
-      "podium_hit": 0.6074,
-      "logloss_win": 1.7356,
-      "brier_win": 0.819,
-      "logloss_podium": 0.2382,
-      "races": 45.0
-    },
-    {
-      "stage": "t1",
-      "window": "holdout 2025\u201326",
-      "role": "model only",
-      "model": "logreg",
-      "kind": "logreg",
-      "feature_set": "cond",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.1778,
+      "winner_acc": 0.2889,
       "winner_top3": 0.7333,
-      "podium_hit": 0.5852,
-      "logloss_win": 1.7475,
-      "brier_win": 0.8207,
-      "logloss_podium": 0.2377,
-      "races": 45.0
+      "podium_hit": 0.6,
+      "logloss_win": 1.7665,
+      "brier_win": 0.8297,
+      "logloss_podium": 0.2368,
+      "races": 45.0,
+      "logloss_win_se": 0.1063
     },
     {
       "stage": "t1",
@@ -957,26 +1285,8 @@
       "logloss_win": 1.7564,
       "brier_win": 0.8313,
       "logloss_podium": 0.2377,
-      "races": 45.0
-    },
-    {
-      "stage": "t1",
-      "window": "holdout 2025\u201326",
-      "role": "best base",
-      "model": "logreg",
-      "kind": "logreg",
-      "feature_set": "base",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.2889,
-      "winner_top3": 0.7333,
-      "podium_hit": 0.6,
-      "logloss_win": 1.7665,
-      "brier_win": 0.8297,
-      "logloss_podium": 0.2368,
-      "races": 45.0
+      "races": 45.0,
+      "logloss_win_se": 0.105
     },
     {
       "stage": "t1",
@@ -989,7 +1299,8 @@
       "logloss_win": 5.0657,
       "brier_win": 1.4666,
       "logloss_podium": 0.9492,
-      "races": 45.0
+      "races": 45.0,
+      "logloss_win_se": 0.4605
     },
     {
       "stage": "t1",
@@ -1002,7 +1313,8 @@
       "logloss_win": 1.8769,
       "brier_win": 0.8273,
       "logloss_podium": 0.2625,
-      "races": 45.0
+      "races": 45.0,
+      "logloss_win_se": 0.1632
     },
     {
       "stage": "t1",
@@ -1010,41 +1322,19 @@
       "role": "chosen",
       "model": "logreg",
       "kind": "logreg",
-      "feature_set": "cond",
+      "feature_set": "base",
       "params": {
         "C": 0.03
       },
       "same_era_weight": 1.0,
-      "blend": {
-        "col": "ds_pos",
-        "weight": 0.1
-      },
-      "winner_acc": 0.2381,
-      "winner_top3": 0.6667,
-      "podium_hit": 0.5397,
-      "logloss_win": 1.8816,
-      "brier_win": 0.8393,
-      "logloss_podium": 0.2429,
-      "races": 21.0
-    },
-    {
-      "stage": "t1",
-      "window": "2026 only",
-      "role": "model only",
-      "model": "logreg",
-      "kind": "logreg",
-      "feature_set": "cond",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.2381,
+      "winner_acc": 0.2857,
       "winner_top3": 0.619,
-      "podium_hit": 0.5397,
-      "logloss_win": 1.9169,
-      "brier_win": 0.8457,
-      "logloss_podium": 0.2421,
-      "races": 21.0
+      "podium_hit": 0.5556,
+      "logloss_win": 1.8755,
+      "brier_win": 0.8478,
+      "logloss_podium": 0.2381,
+      "races": 21.0,
+      "logloss_win_se": 0.1583
     },
     {
       "stage": "t1",
@@ -1063,26 +1353,8 @@
       "logloss_win": 1.8963,
       "brier_win": 0.8535,
       "logloss_podium": 0.2427,
-      "races": 21.0
-    },
-    {
-      "stage": "t1",
-      "window": "2026 only",
-      "role": "best base",
-      "model": "logreg",
-      "kind": "logreg",
-      "feature_set": "base",
-      "params": {
-        "C": 0.03
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.2857,
-      "winner_top3": 0.619,
-      "podium_hit": 0.5556,
-      "logloss_win": 1.8755,
-      "brier_win": 0.8478,
-      "logloss_podium": 0.2381,
-      "races": 21.0
+      "races": 21.0,
+      "logloss_win_se": 0.165
     },
     {
       "stage": "t1",
@@ -1095,7 +1367,8 @@
       "logloss_win": 4.6052,
       "brier_win": 1.3333,
       "logloss_podium": 1.0774,
-      "races": 21.0
+      "races": 21.0,
+      "logloss_win_se": 0.7281
     },
     {
       "stage": "t1",
@@ -1108,54 +1381,174 @@
       "logloss_win": 1.9317,
       "brier_win": 0.8212,
       "logloss_podium": 0.2705,
-      "races": 21.0
+      "races": 21.0,
+      "logloss_win_se": 0.2445
+    },
+    {
+      "stage": "t1",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "chosen",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.3333,
+      "winner_top3": 0.6667,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.72,
+      "brier_win": 0.7968,
+      "logloss_podium": 0.2833,
+      "races": 3.0,
+      "logloss_win_se": 0.4916
+    },
+    {
+      "stage": "t1",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "best plus",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.0,
+      "winner_top3": 0.6667,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.681,
+      "brier_win": 0.7955,
+      "logloss_podium": 0.2777,
+      "races": 3.0,
+      "logloss_win_se": 0.4578
+    },
+    {
+      "stage": "t1",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "baseline",
+      "model": "B2 leader wins",
+      "winner_acc": 0.0,
+      "winner_top3": 0.0,
+      "podium_hit": 0.3333,
+      "logloss_win": 6.9078,
+      "brier_win": 2.0,
+      "logloss_podium": 1.3405,
+      "races": 3.0,
+      "logloss_win_se": 0.0
+    },
+    {
+      "stage": "t1",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "baseline",
+      "model": "B2p P(win | standings)",
+      "winner_acc": 0.0,
+      "winner_top3": 0.6667,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.9322,
+      "brier_win": 0.8817,
+      "logloss_podium": 0.2892,
+      "races": 3.0,
+      "logloss_win_se": 0.685
     },
     {
       "stage": "t2",
       "window": "holdout 2025\u201326",
       "role": "chosen",
-      "model": "rank",
-      "kind": "rank",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
-      },
-      "same_era_weight": 1.0,
+      "model": "ensemble",
+      "kind": "ensemble",
+      "ensemble": [
+        {
+          "kind": "logreg",
+          "feature_set": "base",
+          "params": {
+            "C": 0.03
+          },
+          "same_era_weight": 1.0,
+          "blend": {
+            "col": "grid_f",
+            "weight": 0.1
+          }
+        },
+        {
+          "kind": "lgbm",
+          "feature_set": "base",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 60
+          },
+          "same_era_weight": 3.0
+        },
+        {
+          "kind": "rank",
+          "feature_set": "cond",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 40
+          },
+          "same_era_weight": 1.0
+        }
+      ],
       "winner_acc": 0.6667,
-      "winner_top3": 0.9111,
-      "podium_hit": 0.6741,
-      "logloss_win": 0.9652,
-      "brier_win": 0.4948,
-      "logloss_podium": 0.2198,
-      "races": 45.0
+      "winner_top3": 0.9333,
+      "podium_hit": 0.6963,
+      "logloss_win": 0.9992,
+      "brier_win": 0.5105,
+      "logloss_podium": 0.1954,
+      "races": 45.0,
+      "logloss_win_se": 0.1046
     },
     {
       "stage": "t2",
       "window": "holdout 2025\u201326",
-      "role": "best plus",
-      "model": "rank",
-      "kind": "rank",
-      "feature_set": "plus",
+      "role": "rule pick",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "base",
       "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
+        "C": 0.03
       },
       "same_era_weight": 1.0,
+      "blend": {
+        "col": "grid_f",
+        "weight": 0.1
+      },
       "winner_acc": 0.6,
-      "winner_top3": 0.9111,
-      "podium_hit": 0.6519,
-      "logloss_win": 0.9864,
-      "brier_win": 0.516,
-      "logloss_podium": 0.2239,
-      "races": 45.0
+      "winner_top3": 0.9333,
+      "podium_hit": 0.6889,
+      "logloss_win": 1.0773,
+      "brier_win": 0.5442,
+      "logloss_podium": 0.2041,
+      "races": 45.0,
+      "logloss_win_se": 0.0907
     },
     {
       "stage": "t2",
       "window": "holdout 2025\u201326",
-      "role": "best base",
+      "role": "model only",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5778,
+      "winner_top3": 0.9556,
+      "podium_hit": 0.6815,
+      "logloss_win": 1.0984,
+      "brier_win": 0.557,
+      "logloss_podium": 0.2069,
+      "races": 45.0,
+      "logloss_win_se": 0.087
+    },
+    {
+      "stage": "t2",
+      "window": "holdout 2025\u201326",
+      "role": "ensemble member lgbm",
       "model": "lgbm",
       "kind": "lgbm",
       "feature_set": "base",
@@ -1171,7 +1564,50 @@
       "logloss_win": 1.059,
       "brier_win": 0.5461,
       "logloss_podium": 0.1968,
-      "races": 45.0
+      "races": 45.0,
+      "logloss_win_se": 0.112
+    },
+    {
+      "stage": "t2",
+      "window": "holdout 2025\u201326",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "kind": "rank",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.6667,
+      "winner_top3": 0.9111,
+      "podium_hit": 0.6741,
+      "logloss_win": 0.9652,
+      "brier_win": 0.4948,
+      "logloss_podium": 0.2198,
+      "races": 45.0,
+      "logloss_win_se": 0.1362
+    },
+    {
+      "stage": "t2",
+      "window": "holdout 2025\u201326",
+      "role": "best plus",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.5778,
+      "winner_top3": 0.9556,
+      "podium_hit": 0.6593,
+      "logloss_win": 1.1051,
+      "brier_win": 0.5591,
+      "logloss_podium": 0.2067,
+      "races": 45.0,
+      "logloss_win_se": 0.088
     },
     {
       "stage": "t2",
@@ -1184,7 +1620,8 @@
       "logloss_win": 2.1491,
       "brier_win": 0.6222,
       "logloss_podium": 0.6269,
-      "races": 45.0
+      "races": 45.0,
+      "logloss_win_se": 0.4821
     },
     {
       "stage": "t2",
@@ -1197,54 +1634,106 @@
       "logloss_win": 1.1631,
       "brier_win": 0.5205,
       "logloss_podium": 0.2121,
-      "races": 45.0
+      "races": 45.0,
+      "logloss_win_se": 0.1738
     },
     {
       "stage": "t2",
       "window": "2026 only",
       "role": "chosen",
-      "model": "rank",
-      "kind": "rank",
-      "feature_set": "cond",
-      "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
-      },
-      "same_era_weight": 1.0,
-      "winner_acc": 0.6667,
-      "winner_top3": 0.8571,
+      "model": "ensemble",
+      "kind": "ensemble",
+      "ensemble": [
+        {
+          "kind": "logreg",
+          "feature_set": "base",
+          "params": {
+            "C": 0.03
+          },
+          "same_era_weight": 1.0,
+          "blend": {
+            "col": "grid_f",
+            "weight": 0.1
+          }
+        },
+        {
+          "kind": "lgbm",
+          "feature_set": "base",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 60
+          },
+          "same_era_weight": 3.0
+        },
+        {
+          "kind": "rank",
+          "feature_set": "cond",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 40
+          },
+          "same_era_weight": 1.0
+        }
+      ],
+      "winner_acc": 0.7143,
+      "winner_top3": 0.9048,
       "podium_hit": 0.6508,
-      "logloss_win": 1.0365,
-      "brier_win": 0.489,
-      "logloss_podium": 0.2111,
-      "races": 21.0
+      "logloss_win": 0.9956,
+      "brier_win": 0.4726,
+      "logloss_podium": 0.1931,
+      "races": 21.0,
+      "logloss_win_se": 0.1736
     },
     {
       "stage": "t2",
       "window": "2026 only",
-      "role": "best plus",
-      "model": "rank",
-      "kind": "rank",
-      "feature_set": "plus",
+      "role": "rule pick",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "base",
       "params": {
-        "n_estimators": 200,
-        "num_leaves": 7,
-        "min_child_samples": 40
+        "C": 0.03
       },
       "same_era_weight": 1.0,
+      "blend": {
+        "col": "grid_f",
+        "weight": 0.1
+      },
       "winner_acc": 0.6667,
-      "winner_top3": 0.8571,
+      "winner_top3": 0.9048,
       "podium_hit": 0.619,
-      "logloss_win": 0.9384,
-      "brier_win": 0.4599,
-      "logloss_podium": 0.2214,
-      "races": 21.0
+      "logloss_win": 1.0521,
+      "brier_win": 0.5083,
+      "logloss_podium": 0.2063,
+      "races": 21.0,
+      "logloss_win_se": 0.1357
     },
     {
       "stage": "t2",
       "window": "2026 only",
-      "role": "best base",
+      "role": "model only",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.619,
+      "winner_top3": 0.9524,
+      "podium_hit": 0.5873,
+      "logloss_win": 1.0595,
+      "brier_win": 0.5157,
+      "logloss_podium": 0.2077,
+      "races": 21.0,
+      "logloss_win_se": 0.125
+    },
+    {
+      "stage": "t2",
+      "window": "2026 only",
+      "role": "ensemble member lgbm",
       "model": "lgbm",
       "kind": "lgbm",
       "feature_set": "base",
@@ -1260,7 +1749,50 @@
       "logloss_win": 0.9974,
       "brier_win": 0.4738,
       "logloss_podium": 0.1906,
-      "races": 21.0
+      "races": 21.0,
+      "logloss_win_se": 0.184
+    },
+    {
+      "stage": "t2",
+      "window": "2026 only",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "kind": "rank",
+      "feature_set": "cond",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 40
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.6667,
+      "winner_top3": 0.8571,
+      "podium_hit": 0.6508,
+      "logloss_win": 1.0365,
+      "brier_win": 0.489,
+      "logloss_podium": 0.2111,
+      "races": 21.0,
+      "logloss_win_se": 0.2329
+    },
+    {
+      "stage": "t2",
+      "window": "2026 only",
+      "role": "best plus",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.619,
+      "winner_top3": 0.9524,
+      "podium_hit": 0.5714,
+      "logloss_win": 1.0988,
+      "brier_win": 0.5334,
+      "logloss_podium": 0.2078,
+      "races": 21.0,
+      "logloss_win_se": 0.1342
     },
     {
       "stage": "t2",
@@ -1273,7 +1805,8 @@
       "logloss_win": 1.9737,
       "brier_win": 0.5714,
       "logloss_podium": 0.7485,
-      "races": 21.0
+      "races": 21.0,
+      "logloss_win_se": 0.6978
     },
     {
       "stage": "t2",
@@ -1286,23 +1819,129 @@
       "logloss_win": 1.2476,
       "brier_win": 0.499,
       "logloss_podium": 0.2222,
-      "races": 21.0
-    }
-  ],
-  "chosen": {
-    "t1": {
+      "races": 21.0,
+      "logloss_win_se": 0.3342
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "chosen",
+      "model": "ensemble",
+      "kind": "ensemble",
+      "ensemble": [
+        {
+          "kind": "logreg",
+          "feature_set": "base",
+          "params": {
+            "C": 0.03
+          },
+          "same_era_weight": 1.0,
+          "blend": {
+            "col": "grid_f",
+            "weight": 0.1
+          }
+        },
+        {
+          "kind": "lgbm",
+          "feature_set": "base",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 60
+          },
+          "same_era_weight": 3.0
+        },
+        {
+          "kind": "rank",
+          "feature_set": "cond",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 40
+          },
+          "same_era_weight": 1.0
+        }
+      ],
+      "winner_acc": 0.3333,
+      "winner_top3": 1.0,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.0408,
+      "brier_win": 0.5645,
+      "logloss_podium": 0.3149,
+      "races": 3.0,
+      "logloss_win_se": 0.1795
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "rule pick",
+      "model": "logreg",
       "kind": "logreg",
-      "feature_set": "cond",
+      "feature_set": "base",
       "params": {
         "C": 0.03
       },
       "same_era_weight": 1.0,
       "blend": {
-        "col": "ds_pos",
+        "col": "grid_f",
         "weight": 0.1
-      }
+      },
+      "winner_acc": 0.6667,
+      "winner_top3": 1.0,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.1578,
+      "brier_win": 0.5939,
+      "logloss_podium": 0.337,
+      "races": 3.0,
+      "logloss_win_se": 0.3773
     },
-    "t2": {
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "model only",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.3333,
+      "winner_top3": 1.0,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.1915,
+      "brier_win": 0.6108,
+      "logloss_podium": 0.3378,
+      "races": 3.0,
+      "logloss_win_se": 0.3519
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "kind": "lgbm",
+      "feature_set": "base",
+      "params": {
+        "n_estimators": 200,
+        "num_leaves": 7,
+        "min_child_samples": 60
+      },
+      "same_era_weight": 3.0,
+      "winner_acc": 0.6667,
+      "winner_top3": 1.0,
+      "podium_hit": 0.6667,
+      "logloss_win": 0.921,
+      "brier_win": 0.4679,
+      "logloss_podium": 0.2902,
+      "races": 3.0,
+      "logloss_win_se": 0.2781
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "ensemble member rank",
+      "model": "rank",
       "kind": "rank",
       "feature_set": "cond",
       "params": {
@@ -1310,229 +1949,802 @@
         "num_leaves": 7,
         "min_child_samples": 40
       },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.3333,
+      "winner_top3": 1.0,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.2049,
+      "brier_win": 0.6961,
+      "logloss_podium": 0.3576,
+      "races": 3.0,
+      "logloss_win_se": 0.1894
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "best plus",
+      "model": "logreg",
+      "kind": "logreg",
+      "feature_set": "plus",
+      "params": {
+        "C": 0.03
+      },
+      "same_era_weight": 1.0,
+      "winner_acc": 0.3333,
+      "winner_top3": 1.0,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.1696,
+      "brier_win": 0.6069,
+      "logloss_podium": 0.3272,
+      "races": 3.0,
+      "logloss_win_se": 0.3418
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "baseline",
+      "model": "B1 pole wins",
+      "winner_acc": 0.6667,
+      "winner_top3": 0.6667,
+      "podium_hit": 0.5556,
+      "logloss_win": 2.3026,
+      "brier_win": 0.6667,
+      "logloss_podium": 0.88,
+      "races": 3.0,
+      "logloss_win_se": 2.3026
+    },
+    {
+      "stage": "t2",
+      "window": "wet races 2025\u201326 (3)",
+      "role": "baseline",
+      "model": "B1p P(win | grid)",
+      "winner_acc": 0.6667,
+      "winner_top3": 1.0,
+      "podium_hit": 0.5556,
+      "logloss_win": 1.1888,
+      "brier_win": 0.576,
+      "logloss_podium": 0.3379,
+      "races": 3.0,
+      "logloss_win_se": 0.5566
+    }
+  ],
+  "chosen": {
+    "t1": {
+      "kind": "logreg",
+      "feature_set": "base",
+      "params": {
+        "C": 0.03
+      },
       "same_era_weight": 1.0
+    },
+    "t2": {
+      "kind": "ensemble",
+      "ensemble": [
+        {
+          "kind": "logreg",
+          "feature_set": "base",
+          "params": {
+            "C": 0.03
+          },
+          "same_era_weight": 1.0,
+          "blend": {
+            "col": "grid_f",
+            "weight": 0.1
+          }
+        },
+        {
+          "kind": "lgbm",
+          "feature_set": "base",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 60
+          },
+          "same_era_weight": 3.0
+        },
+        {
+          "kind": "rank",
+          "feature_set": "cond",
+          "params": {
+            "n_estimators": 200,
+            "num_leaves": 7,
+            "min_child_samples": 40
+          },
+          "same_era_weight": 1.0
+        }
+      ]
     }
   },
   "blend": [
     {
       "stage": "t1",
       "weight": 0.0,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5435,
-      "logloss_win": 1.3223,
-      "brier_win": 0.5517,
-      "logloss_podium": 0.2851,
-      "races": 46.0
+      "winner_acc": 0.5469,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4489,
+      "brier_win": 0.6282,
+      "logloss_podium": 0.2554,
+      "races": 128.0,
+      "logloss_win_se": 0.1048
     },
     {
       "stage": "t1",
       "weight": 0.1,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.3201,
-      "brier_win": 0.5502,
-      "logloss_podium": 0.2794,
-      "races": 46.0
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5964,
+      "logloss_win": 1.4599,
+      "brier_win": 0.6298,
+      "logloss_podium": 0.2542,
+      "races": 128.0,
+      "logloss_win_se": 0.1071
     },
     {
       "stage": "t1",
       "weight": 0.2,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.3226,
-      "brier_win": 0.5503,
-      "logloss_podium": 0.277,
-      "races": 46.0
+      "winner_acc": 0.5469,
+      "winner_top3": 0.8125,
+      "podium_hit": 0.6042,
+      "logloss_win": 1.4751,
+      "brier_win": 0.6323,
+      "logloss_podium": 0.254,
+      "races": 128.0,
+      "logloss_win_se": 0.1098
     },
     {
       "stage": "t1",
       "weight": 0.3,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7391,
-      "podium_hit": 0.529,
-      "logloss_win": 1.3302,
-      "brier_win": 0.5523,
-      "logloss_podium": 0.2759,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8125,
+      "podium_hit": 0.5938,
+      "logloss_win": 1.4945,
+      "brier_win": 0.6358,
+      "logloss_podium": 0.2548,
+      "races": 128.0,
+      "logloss_win_se": 0.113
     },
     {
       "stage": "t1",
       "weight": 0.4,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5217,
-      "logloss_win": 1.3431,
-      "brier_win": 0.5567,
-      "logloss_podium": 0.2758,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5885,
+      "logloss_win": 1.5179,
+      "brier_win": 0.6406,
+      "logloss_podium": 0.2562,
+      "races": 128.0,
+      "logloss_win_se": 0.1165
     },
     {
       "stage": "t1",
       "weight": 0.5,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5435,
-      "logloss_win": 1.3618,
-      "brier_win": 0.5639,
-      "logloss_podium": 0.2764,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8047,
+      "podium_hit": 0.5885,
+      "logloss_win": 1.5453,
+      "brier_win": 0.6469,
+      "logloss_podium": 0.2581,
+      "races": 128.0,
+      "logloss_win_se": 0.1203
     },
     {
       "stage": "t1",
       "weight": 0.6,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7609,
-      "podium_hit": 0.5435,
-      "logloss_win": 1.3869,
-      "brier_win": 0.5745,
-      "logloss_podium": 0.2779,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5938,
+      "logloss_win": 1.5755,
+      "brier_win": 0.6548,
+      "logloss_podium": 0.2605,
+      "races": 128.0,
+      "logloss_win_se": 0.1239
     },
     {
       "stage": "t1",
       "weight": 0.7,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.5362,
-      "logloss_win": 1.4189,
-      "brier_win": 0.5892,
-      "logloss_podium": 0.2803,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5859,
+      "logloss_win": 1.6065,
+      "brier_win": 0.6646,
+      "logloss_podium": 0.2624,
+      "races": 128.0,
+      "logloss_win_se": 0.1267
     },
     {
       "stage": "t1",
       "weight": 0.8,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.5362,
-      "logloss_win": 1.4587,
-      "brier_win": 0.6088,
-      "logloss_podium": 0.2835,
-      "races": 46.0
+      "winner_acc": 0.5391,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5885,
+      "logloss_win": 1.6378,
+      "brier_win": 0.6766,
+      "logloss_podium": 0.2658,
+      "races": 128.0,
+      "logloss_win_se": 0.1284
     },
     {
       "stage": "t1",
       "weight": 0.9,
-      "winner_acc": 0.6087,
-      "winner_top3": 0.7826,
-      "podium_hit": 0.5435,
-      "logloss_win": 1.5069,
-      "brier_win": 0.6338,
-      "logloss_podium": 0.2879,
-      "races": 46.0
+      "winner_acc": 0.5234,
+      "winner_top3": 0.7969,
+      "podium_hit": 0.5807,
+      "logloss_win": 1.6699,
+      "brier_win": 0.6909,
+      "logloss_podium": 0.27,
+      "races": 128.0,
+      "logloss_win_se": 0.129
     },
     {
       "stage": "t2",
       "weight": 0.0,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.9348,
-      "podium_hit": 0.6594,
-      "logloss_win": 1.0568,
-      "brier_win": 0.4782,
-      "logloss_podium": 0.2622,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.2522,
+      "brier_win": 0.5727,
+      "logloss_podium": 0.2281,
+      "races": 128.0,
+      "logloss_win_se": 0.0976
     },
     {
       "stage": "t2",
       "weight": 0.1,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.9348,
-      "podium_hit": 0.6594,
-      "logloss_win": 1.0572,
-      "brier_win": 0.4755,
-      "logloss_podium": 0.2589,
-      "races": 46.0
+      "winner_acc": 0.5547,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6693,
+      "logloss_win": 1.2464,
+      "brier_win": 0.575,
+      "logloss_podium": 0.2263,
+      "races": 128.0,
+      "logloss_win_se": 0.0968
     },
     {
       "stage": "t2",
       "weight": 0.2,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6449,
-      "logloss_win": 1.07,
-      "brier_win": 0.4767,
-      "logloss_podium": 0.2549,
-      "races": 46.0
+      "winner_acc": 0.5703,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6823,
+      "logloss_win": 1.2544,
+      "brier_win": 0.5814,
+      "logloss_podium": 0.2265,
+      "races": 128.0,
+      "logloss_win_se": 0.0972
     },
     {
       "stage": "t2",
       "weight": 0.3,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.0949,
-      "brier_win": 0.4827,
-      "logloss_podium": 0.2541,
-      "races": 46.0
+      "winner_acc": 0.5625,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6719,
+      "logloss_win": 1.2736,
+      "brier_win": 0.59,
+      "logloss_podium": 0.2251,
+      "races": 128.0,
+      "logloss_win_se": 0.0989
     },
     {
       "stage": "t2",
       "weight": 0.4,
-      "winner_acc": 0.6739,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6667,
-      "logloss_win": 1.1311,
-      "brier_win": 0.493,
-      "logloss_podium": 0.2516,
-      "races": 46.0
+      "winner_acc": 0.5234,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6771,
+      "logloss_win": 1.3023,
+      "brier_win": 0.6,
+      "logloss_podium": 0.2235,
+      "races": 128.0,
+      "logloss_win_se": 0.1018
     },
     {
       "stage": "t2",
       "weight": 0.5,
-      "winner_acc": 0.6304,
-      "winner_top3": 0.8913,
-      "podium_hit": 0.6667,
-      "logloss_win": 1.1787,
-      "brier_win": 0.5076,
-      "logloss_podium": 0.2472,
-      "races": 46.0
+      "winner_acc": 0.5312,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6797,
+      "logloss_win": 1.3392,
+      "brier_win": 0.6112,
+      "logloss_podium": 0.2236,
+      "races": 128.0,
+      "logloss_win_se": 0.1059
     },
     {
       "stage": "t2",
       "weight": 0.6,
-      "winner_acc": 0.6304,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6594,
-      "logloss_win": 1.238,
-      "brier_win": 0.5263,
-      "logloss_podium": 0.243,
-      "races": 46.0
+      "winner_acc": 0.5156,
+      "winner_top3": 0.8828,
+      "podium_hit": 0.6901,
+      "logloss_win": 1.3833,
+      "brier_win": 0.6235,
+      "logloss_podium": 0.2252,
+      "races": 128.0,
+      "logloss_win_se": 0.111
     },
     {
       "stage": "t2",
       "weight": 0.7,
-      "winner_acc": 0.6304,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6594,
-      "logloss_win": 1.3101,
-      "brier_win": 0.5497,
-      "logloss_podium": 0.2422,
-      "races": 46.0
+      "winner_acc": 0.5078,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6875,
+      "logloss_win": 1.4321,
+      "brier_win": 0.6368,
+      "logloss_podium": 0.2281,
+      "races": 128.0,
+      "logloss_win_se": 0.1162
     },
     {
       "stage": "t2",
       "weight": 0.8,
-      "winner_acc": 0.5435,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.3864,
-      "brier_win": 0.5781,
-      "logloss_podium": 0.2404,
-      "races": 46.0
+      "winner_acc": 0.5,
+      "winner_top3": 0.8594,
+      "podium_hit": 0.6771,
+      "logloss_win": 1.4845,
+      "brier_win": 0.6511,
+      "logloss_podium": 0.2306,
+      "races": 128.0,
+      "logloss_win_se": 0.1212
     },
     {
       "stage": "t2",
       "weight": 0.9,
-      "winner_acc": 0.5435,
-      "winner_top3": 0.8478,
-      "podium_hit": 0.6522,
-      "logloss_win": 1.4641,
-      "brier_win": 0.6119,
-      "logloss_podium": 0.2441,
-      "races": 46.0
+      "winner_acc": 0.5,
+      "winner_top3": 0.8516,
+      "podium_hit": 0.6797,
+      "logloss_win": 1.5357,
+      "brier_win": 0.6667,
+      "logloss_podium": 0.2356,
+      "races": 128.0,
+      "logloss_win_se": 0.1244
+    }
+  ],
+  "by_season": [
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2019,
+      "winner_acc": 0.3333,
+      "winner_top3": 0.9048,
+      "podium_hit": 0.7143,
+      "logloss_win": 1.3865,
+      "brier_win": 0.7658,
+      "logloss_podium": 0.2006,
+      "races": 21.0,
+      "logloss_win_se": 0.1737
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2020,
+      "winner_acc": 0.4706,
+      "winner_top3": 0.8824,
+      "podium_hit": 0.7059,
+      "logloss_win": 1.4888,
+      "brier_win": 0.6108,
+      "logloss_podium": 0.2463,
+      "races": 17.0,
+      "logloss_win_se": 0.4271
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2021,
+      "winner_acc": 0.5909,
+      "winner_top3": 0.8182,
+      "podium_hit": 0.6818,
+      "logloss_win": 1.4411,
+      "brier_win": 0.6186,
+      "logloss_podium": 0.2151,
+      "races": 22.0,
+      "logloss_win_se": 0.327
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2022,
+      "winner_acc": 0.4545,
+      "winner_top3": 0.9091,
+      "podium_hit": 0.6364,
+      "logloss_win": 1.2004,
+      "brier_win": 0.6512,
+      "logloss_podium": 0.2045,
+      "races": 22.0,
+      "logloss_win_se": 0.1632
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2023,
+      "winner_acc": 0.9091,
+      "winner_top3": 1.0,
+      "podium_hit": 0.6515,
+      "logloss_win": 0.4042,
+      "brier_win": 0.1799,
+      "logloss_podium": 0.2194,
+      "races": 22.0,
+      "logloss_win_se": 0.0933
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2024,
+      "winner_acc": 0.5,
+      "winner_top3": 0.7083,
+      "podium_hit": 0.6528,
+      "logloss_win": 1.6761,
+      "brier_win": 0.7349,
+      "logloss_podium": 0.2398,
+      "races": 24.0,
+      "logloss_win_se": 0.296
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2025,
+      "winner_acc": 0.625,
+      "winner_top3": 0.9583,
+      "podium_hit": 0.7361,
+      "logloss_win": 1.0024,
+      "brier_win": 0.5436,
+      "logloss_podium": 0.1973,
+      "races": 24.0,
+      "logloss_win_se": 0.1277
+    },
+    {
+      "stage": "t2",
+      "role": "chosen",
+      "model": "ensemble",
+      "season": 2026,
+      "winner_acc": 0.7143,
+      "winner_top3": 0.9048,
+      "podium_hit": 0.6508,
+      "logloss_win": 0.9956,
+      "brier_win": 0.4726,
+      "logloss_podium": 0.1931,
+      "races": 21.0,
+      "logloss_win_se": 0.1736
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2019,
+      "winner_acc": 0.381,
+      "winner_top3": 0.9048,
+      "podium_hit": 0.7143,
+      "logloss_win": 1.2978,
+      "brier_win": 0.6901,
+      "logloss_podium": 0.1936,
+      "races": 21.0,
+      "logloss_win_se": 0.129
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2020,
+      "winner_acc": 0.5882,
+      "winner_top3": 0.8824,
+      "podium_hit": 0.7059,
+      "logloss_win": 1.3827,
+      "brier_win": 0.5966,
+      "logloss_podium": 0.2666,
+      "races": 17.0,
+      "logloss_win_se": 0.3383
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2021,
+      "winner_acc": 0.5909,
+      "winner_top3": 0.9091,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.3909,
+      "brier_win": 0.6136,
+      "logloss_podium": 0.2181,
+      "races": 22.0,
+      "logloss_win_se": 0.2762
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2022,
+      "winner_acc": 0.4091,
+      "winner_top3": 0.9091,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.2348,
+      "brier_win": 0.6363,
+      "logloss_podium": 0.1992,
+      "races": 22.0,
+      "logloss_win_se": 0.1405
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2023,
+      "winner_acc": 0.8636,
+      "winner_top3": 1.0,
+      "podium_hit": 0.6061,
+      "logloss_win": 0.472,
+      "brier_win": 0.2102,
+      "logloss_podium": 0.2398,
+      "races": 22.0,
+      "logloss_win_se": 0.099
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2024,
+      "winner_acc": 0.5,
+      "winner_top3": 0.7083,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.6927,
+      "brier_win": 0.7018,
+      "logloss_podium": 0.2466,
+      "races": 24.0,
+      "logloss_win_se": 0.29
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2025,
+      "winner_acc": 0.5417,
+      "winner_top3": 0.9583,
+      "podium_hit": 0.75,
+      "logloss_win": 1.0993,
+      "brier_win": 0.5755,
+      "logloss_podium": 0.2022,
+      "races": 24.0,
+      "logloss_win_se": 0.1244
+    },
+    {
+      "stage": "t2",
+      "role": "rule pick",
+      "model": "logreg",
+      "season": 2026,
+      "winner_acc": 0.6667,
+      "winner_top3": 0.9048,
+      "podium_hit": 0.619,
+      "logloss_win": 1.0521,
+      "brier_win": 0.5083,
+      "logloss_podium": 0.2063,
+      "races": 21.0,
+      "logloss_win_se": 0.1357
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2019,
+      "winner_acc": 0.2857,
+      "winner_top3": 0.9048,
+      "podium_hit": 0.7619,
+      "logloss_win": 1.4187,
+      "brier_win": 0.778,
+      "logloss_podium": 0.21,
+      "races": 21.0,
+      "logloss_win_se": 0.1775
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2020,
+      "winner_acc": 0.5294,
+      "winner_top3": 0.8824,
+      "podium_hit": 0.6863,
+      "logloss_win": 1.6121,
+      "brier_win": 0.6061,
+      "logloss_podium": 0.228,
+      "races": 17.0,
+      "logloss_win_se": 0.4843
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2021,
+      "winner_acc": 0.5,
+      "winner_top3": 0.8182,
+      "podium_hit": 0.6818,
+      "logloss_win": 1.5673,
+      "brier_win": 0.6668,
+      "logloss_podium": 0.2212,
+      "races": 22.0,
+      "logloss_win_se": 0.3347
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2022,
+      "winner_acc": 0.5,
+      "winner_top3": 0.9091,
+      "podium_hit": 0.6212,
+      "logloss_win": 1.1608,
+      "brier_win": 0.6347,
+      "logloss_podium": 0.2077,
+      "races": 22.0,
+      "logloss_win_se": 0.1651
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2023,
+      "winner_acc": 0.8636,
+      "winner_top3": 1.0,
+      "podium_hit": 0.6667,
+      "logloss_win": 0.3885,
+      "brier_win": 0.1663,
+      "logloss_podium": 0.2295,
+      "races": 22.0,
+      "logloss_win_se": 0.1023
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2024,
+      "winner_acc": 0.4583,
+      "winner_top3": 0.7917,
+      "podium_hit": 0.6528,
+      "logloss_win": 1.7715,
+      "brier_win": 0.7761,
+      "logloss_podium": 0.2413,
+      "races": 24.0,
+      "logloss_win_se": 0.3132
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2025,
+      "winner_acc": 0.5,
+      "winner_top3": 0.9583,
+      "podium_hit": 0.7361,
+      "logloss_win": 1.1129,
+      "brier_win": 0.6094,
+      "logloss_podium": 0.2021,
+      "races": 24.0,
+      "logloss_win_se": 0.1378
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member lgbm",
+      "model": "lgbm",
+      "season": 2026,
+      "winner_acc": 0.7619,
+      "winner_top3": 0.9048,
+      "podium_hit": 0.6667,
+      "logloss_win": 0.9974,
+      "brier_win": 0.4738,
+      "logloss_podium": 0.1906,
+      "races": 21.0,
+      "logloss_win_se": 0.184
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2019,
+      "winner_acc": 0.2857,
+      "winner_top3": 1.0,
+      "podium_hit": 0.7143,
+      "logloss_win": 1.6317,
+      "brier_win": 0.905,
+      "logloss_podium": 0.2844,
+      "races": 21.0,
+      "logloss_win_se": 0.2742
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2020,
+      "winner_acc": 0.4706,
+      "winner_top3": 0.8824,
+      "podium_hit": 0.7059,
+      "logloss_win": 1.7715,
+      "brier_win": 0.6946,
+      "logloss_podium": 0.4599,
+      "races": 17.0,
+      "logloss_win_se": 0.5765
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2021,
+      "winner_acc": 0.5455,
+      "winner_top3": 0.8182,
+      "podium_hit": 0.6818,
+      "logloss_win": 1.574,
+      "brier_win": 0.6395,
+      "logloss_podium": 0.2857,
+      "races": 22.0,
+      "logloss_win_se": 0.4309
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2022,
+      "winner_acc": 0.4091,
+      "winner_top3": 0.8182,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.3897,
+      "brier_win": 0.7463,
+      "logloss_podium": 0.2933,
+      "races": 22.0,
+      "logloss_win_se": 0.2426
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2023,
+      "winner_acc": 0.8636,
+      "winner_top3": 1.0,
+      "podium_hit": 0.6667,
+      "logloss_win": 0.3796,
+      "brier_win": 0.1899,
+      "logloss_podium": 0.2475,
+      "races": 22.0,
+      "logloss_win_se": 0.0974
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2024,
+      "winner_acc": 0.5,
+      "winner_top3": 0.875,
+      "podium_hit": 0.6667,
+      "logloss_win": 1.6813,
+      "brier_win": 0.772,
+      "logloss_podium": 0.2698,
+      "races": 24.0,
+      "logloss_win_se": 0.3204
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2025,
+      "winner_acc": 0.6667,
+      "winner_top3": 0.9583,
+      "podium_hit": 0.6944,
+      "logloss_win": 0.9028,
+      "brier_win": 0.4998,
+      "logloss_podium": 0.2275,
+      "races": 24.0,
+      "logloss_win_se": 0.1579
+    },
+    {
+      "stage": "t2",
+      "role": "ensemble member rank",
+      "model": "rank",
+      "season": 2026,
+      "winner_acc": 0.6667,
+      "winner_top3": 0.8571,
+      "podium_hit": 0.6508,
+      "logloss_win": 1.0365,
+      "brier_win": 0.489,
+      "logloss_podium": 0.2111,
+      "races": 21.0,
+      "logloss_win_se": 0.2329
     }
   ]
 }
